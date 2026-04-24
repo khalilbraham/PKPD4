@@ -1,0 +1,54 @@
+{
+  "config": {
+    "seed": 0,
+    "n_rounds": 1,
+    "seed_particles": 8,
+    "llm_max_candidates": 4,
+    "use_llm": false,
+    "use_evidence": false,
+    "use_residual_theorist": true,
+    "use_falsifier": false,
+    "llm_model": "claude-sonnet-4-6",
+    "fit_lr": 0.05,
+    "fit_epochs": 300,
+    "fit_patience": 40,
+    "n_restarts": 2,
+    "eig_top_k": 5,
+    "eig_inner_samples": 6,
+    "falsifier_top_k": 4,
+    "falsifier_log_penalty": -2.0,
+    "falsifier_safety_threshold": 2.0,
+    "min_weight": 1e-05,
+    "beta_llm": 1.0,
+    "lambda_complexity": 0.5,
+    "kappa_evidence_mismatch": 1.0,
+    "pubmed_email": "khalilbrahem.kb@gmail.com"
+  },
+  "rows": [
+    {
+      "name": "lung_cancer",
+      "ami_v4_mse": 0.0142741110175848,
+      "d3_hybrid_mse": 4.72,
+      "zero_rate_mse": NaN,
+      "mechanism_recovered": true,
+      "experiments_used": 2,
+      "map_signature": "S:tumor_chemo|C:empty|E:additive_no_bsv|F:no_force",
+      "round_log": [
+        {
+          "round": 1,
+          "theorist_verdict": "latent_force",
+          "theorist_confidence": 0.6,
+          "theorist_argument": "Residuals exhibit lag-1 autocorrelation (r=0.69); propose a smooth latent drift.",
+          "theorist_used_fallback": true,
+          "theorist_citations": [],
+          "selected_design": "baseline_chemo",
+          "selected_eig": 0.0,
+          "map": "S:tumor_chemo|C:empty|E:additive_no_bsv|F:no_force",
+          "ess": 1.015743032515022,
+          "time_s": 153.65268993377686
+        }
+      ],
+      "runtime_s": 232.00520491600037
+    }
+  ]
+}

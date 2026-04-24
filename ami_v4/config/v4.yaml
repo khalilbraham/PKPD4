@@ -1,0 +1,40 @@
+# AMI v4 — default hyperparameters.
+
+run:
+  seed: 0
+  n_rounds: 6                  # iterations of the main loop per benchmark
+  seed_particles: 8            # initial PMG draws (including anchors)
+  llm_max_candidates: 4
+  use_llm: true                # if false, skip all LLM agents (pure heuristic)
+  use_evidence: true           # if false, EvidenceRetriever is a no-op
+  use_residual_theorist: true
+  use_falsifier: true
+  llm_model: claude-sonnet-4-6
+
+inference:
+  fit_lr: 0.05
+  fit_epochs: 300
+  fit_patience: 40
+  n_restarts: 2
+
+eig:
+  top_k: 5
+  inner_samples: 6
+
+falsifier:
+  top_k: 4
+  safety_threshold: 2.0
+  log_penalty_on_fail: -2.0
+
+retrieval:
+  pubmed_email: "khalilbrahem.kb@gmail.com"  # required by NCBI; override via env
+  pubmed_tool: "ami_v4"
+  max_results: 5
+  cache_ttl_days: 7
+
+posterior:
+  min_weight: 1.0e-5
+  beta_llm: 1.0
+  lambda_complexity: 0.5
+  rho_penalty: 1.0
+  kappa_evidence_mismatch: 1.0
