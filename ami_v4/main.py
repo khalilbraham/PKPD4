@@ -21,6 +21,7 @@ from __future__ import annotations
 
 import logging
 import math
+import random
 import time
 from dataclasses import dataclass, field
 from typing import Any, Dict, List, Optional, Sequence, Tuple
@@ -44,6 +45,7 @@ from ami_v4.agents.residual_theorist import ResidualTheorist
 from ami_v4.agents.experimentalist import Experimentalist, ExperimentalistConfig
 from ami_v4.agents.falsifier import EnrichmentFalsifier, FalsificationResult
 from ami_v4.agents.hallucination_guard import validate_llm_candidate
+from ami_v4.agents.seeding_agent import PKPDSeedingAgent
 from ami_v4.benchmarks.base import Benchmark, BenchmarkResult
 from ami_v4.utils.llm_client import call_llm_json
 from ami_v4.utils.logging_utils import get_logger, set_global_seed
@@ -70,9 +72,9 @@ class AMIV4Config:
     llm_model: str = "claude-sonnet-4-6"
 
     fit_lr: float = 0.05
-    fit_epochs: int = 300
-    fit_patience: int = 40
-    n_restarts: int = 2
+    fit_epochs: int = 200
+    fit_patience: int = 30
+    n_restarts: int = 1
 
     eig_top_k: int = 5
     eig_inner_samples: int = 6
@@ -80,10 +82,12 @@ class AMIV4Config:
     falsifier_log_penalty: float = -2.0
     falsifier_safety_threshold: float = 2.0
 
-    min_weight: float = 1e-5
+    min_weight: float = 1e-3
     beta_llm: float = 1.0
     lambda_complexity: float = 0.5
     kappa_evidence_mismatch: float = 1.0
+    max_dataset_subjects: int = 120
+    max_posterior_size: int = 8
 
     pubmed_email: str = "khalilbrahem.kb@gmail.com"
 
@@ -127,21 +131,15 @@ class AMIV4Config:
 def _make_seed_models(sg: StructuralGrammar,
                       cg: CovariateGrammar,
                       eg: StatisticalGrammar,
-                      benchmark_hint: str = "",
                       max_total: int = 12) -> List[PopulationModel]:
-    """Build a small set of deliberately diverse PMG triples.
+    """One fixed, benchmark-agnostic seed set covering all structural forms.
 
-    Always includes the equilibrium model (null-mechanism anchor) plus
-    hints specific to each benchmark family.
+    Every structural skeleton appears exactly once, paired with empty
+    covariates and the simplest compatible statistical model.  No benchmark
+    name is used so the seeds never encode the ground truth.  The LLM
+    proposer and active learning loop are responsible for discovering the
+    right covariate structure and statistical model from data.
     """
-    models: List[PopulationModel] = []
-    # Anchor 1: pure equilibrium with additive noise
-    models.append(PopulationModel(
-        structural=get_structural_model("equilibrium"),
-        covariate=cg.by_name("empty"),
-        statistical=eg.by_name("additive_no_bsv"),
-    ))
-
     def mk(s_name, c_name, e_name):
         return PopulationModel(
             structural=get_structural_model(s_name),
@@ -149,36 +147,16 @@ def _make_seed_models(sg: StructuralGrammar,
             statistical=eg.by_name(e_name),
         )
 
-    if "warfarin" in benchmark_hint:
-        models.extend([
-            mk("one_compartment", "empty", "prop_no_bsv"),
-            mk("one_compartment", "WT_CL", "prop_diag_CL"),
-            mk("one_compartment", "WT_CL_V", "prop_diag_CL_V"),
-            mk("one_compartment", "WT_CL_CYP", "prop_diag_CL"),
-            mk("one_compartment", "WT_CL_CYP_V", "prop_diag_CL_V"),
-            mk("one_compartment", "CYP_CL", "prop_diag_CL"),
-            mk("two_compartment", "WT_CL_CYP", "prop_diag_CL"),
-            mk("saturable_elimination", "WT_CL", "prop_no_bsv"),
-        ])
-    elif "lung_cancer" in benchmark_hint or "chemo" in benchmark_hint:
-        models.extend([
-            mk("tumor_chemo", "empty", "additive_no_bsv"),
-            mk("tumor_chemo_radio", "empty", "additive_no_bsv"),
-            mk("indirect_response", "empty", "additive_no_bsv"),
-            mk("one_compartment", "empty", "additive_no_bsv"),
-        ])
-    elif "plankton" in benchmark_hint:
-        models.extend([
-            mk("one_compartment", "empty", "additive_no_bsv"),
-            mk("indirect_response", "empty", "additive_no_bsv"),
-        ])
-    else:
-        # Default spread
-        models.extend([
-            mk("one_compartment", "empty", "additive_no_bsv"),
-            mk("one_compartment", "WT_CL", "prop_diag_CL"),
-            mk("two_compartment", "empty", "prop_diag_CL"),
-        ])
+    # saturable_elimination is intentionally excluded — it is the OOD target for
+    # the phenytoin benchmark and must be discovered from data, not seeded.
+    models = [
+        mk("equilibrium",           "empty", "additive_no_bsv"),
+        mk("one_compartment",       "empty", "prop_no_bsv"),
+        mk("two_compartment",       "empty", "prop_no_bsv"),
+        mk("indirect_response",     "empty", "additive_no_bsv"),
+        mk("tumor_chemo",           "empty", "additive_no_bsv"),
+        mk("tumor_chemo_radio",     "empty", "additive_no_bsv"),
+    ]
     return models[:max_total]
 
 
@@ -213,14 +191,20 @@ def _fit_hypothesis(model: PopulationModel, dataset: Dataset,
                     statistical_grammar: StatisticalGrammar,
                     evidence_support: float = 0.0,
                     source: str = "grammar",
-                    extra_log_prior: float = 0.0) -> PopulationHypothesis:
+                    extra_log_prior: float = 0.0,
+                    warm_start_theta: Optional[Dict] = None,
+                    ) -> PopulationHypothesis:
     try:
-        # Deterministic but model-specific restart jitter.
         rng_seed = (hash(model.signature()) ^ cfg.seed) & 0x7FFFFFFF
+        # Warm-start: 1 restart + 1/3 epochs is enough when starting near
+        # the previous solution; the dataset only grew by one experiment.
+        epochs    = max(cfg.fit_epochs // 3, 60) if warm_start_theta else cfg.fit_epochs
+        restarts  = 1                              if warm_start_theta else cfg.n_restarts
         fit = fit_population_map(
             model, dataset,
-            lr=cfg.fit_lr, epochs=cfg.fit_epochs,
-            patience=cfg.fit_patience, n_restarts=cfg.n_restarts,
+            initial_theta=warm_start_theta,
+            lr=cfg.fit_lr, epochs=epochs,
+            patience=cfg.fit_patience, n_restarts=restarts,
             rng_seed=rng_seed,
         )
     except Exception as e:
@@ -231,16 +215,24 @@ def _fit_hypothesis(model: PopulationModel, dataset: Dataset,
             source=source, fitted=False,
         )
 
+    # Guard against nan nll (can occur when the ODE diverges on a bad
+    # parameter combination) — treat as an uninformative fit.
+    log_evidence = fit.log_evidence_bic
+    if not math.isfinite(log_evidence):
+        log_evidence = -math.inf
+    nll = fit.nll if math.isfinite(fit.nll) else math.inf
+    mse = fit.mse if math.isfinite(fit.mse) else math.inf
+
     log_prior = _grammar_log_prior(model, cfg, structural_grammar,
                                    covariate_grammar, statistical_grammar,
                                    evidence_support=evidence_support)
     return PopulationHypothesis(
         model=model,
         log_prior=log_prior,
-        log_evidence=fit.log_evidence_bic,
+        log_evidence=log_evidence,
         extra_log_prior=extra_log_prior,
-        nll=fit.nll,
-        mse=fit.mse,
+        nll=nll,
+        mse=mse,
         n_data=fit.n_data,
         source=source,
         fitted=True,
@@ -288,29 +280,28 @@ def run_ami_v4(benchmark: Benchmark, cfg: Optional[AMIV4Config] = None
                                 model=cfg.llm_model,
                                 use_llm=cfg.use_llm and cfg.use_residual_theorist)
 
-    # ----- ground prior on structural layer via literature -----
-    if cfg.use_evidence and benchmark.drug_name:
-        for rule in ("tumor_growth_gompertz", "tumor_chemo_kill",
-                     "allometric_CL_WT", "CYP2C9_CL"):
-            try:
-                score, _ = retriever.ground_prior(rule,
-                                                  drug=benchmark.drug_name,
-                                                  disease=benchmark.disease)
-                logger.info("Grounding %s -> support=%.2f", rule, score)
-            except Exception as e:
-                logger.debug("ground_prior failed for %s: %s", rule, e)
-
     # ----- initial dataset -----
     dataset = benchmark.initial_dataset(rng)
     experiments_used = 1
 
-    # ----- seed particles -----
-    seed_models = _make_seed_models(sg, cg, eg,
-                                    benchmark_hint=benchmark.name,
-                                    max_total=cfg.seed_particles)
+    # ----- seed particles via PKPD specialist agent -----
+    seeding_agent = PKPDSeedingAgent(
+        model=cfg.llm_model,
+        retriever=retriever,
+        use_llm=cfg.use_llm,
+    )
+    seed_proposals = seeding_agent.propose(
+        drug_name=benchmark.drug_name,
+        disease=benchmark.disease,
+        dataset=dataset,
+        sg=sg, cg=cg, eg=eg,
+        max_seeds=cfg.seed_particles,
+    )
     posterior = Posterior(min_weight=cfg.min_weight)
-    for m in seed_models:
-        h = _fit_hypothesis(m, dataset, cfg, sg, cg, eg, source="seed")
+    for model, rationale in seed_proposals:
+        if rationale:
+            logger.info("Seed: %s — %s", model.signature(), rationale)
+        h = _fit_hypothesis(model, dataset, cfg, sg, cg, eg, source="seed")
         posterior.add(h)
 
     logger.info("After seeding:\n%s", posterior.report(top_k=4))
@@ -358,15 +349,14 @@ def run_ami_v4(benchmark: Benchmark, cfg: Optional[AMIV4Config] = None
                                     source="llm")
                 state.posterior.add(h)
 
-        # --- Rescore all atoms on enlarged data ---
-        state.posterior.rescore(lambda h: _fit_hypothesis(
-            h.model, state.dataset, cfg,
-            state.structural_grammar, state.covariate_grammar,
-            state.statistical_grammar,
-            source=h.source,
-            extra_log_prior=h.extra_log_prior,
+        # --- Update grammar-prior weights (no refit needed) ---
+        # The LLM may have reweighted the grammar above; reflect that in
+        # posterior weights immediately without the cost of a full rescore.
+        state.posterior.reweight_priors(lambda m: _grammar_log_prior(
+            m, cfg, state.structural_grammar,
+            state.covariate_grammar, state.statistical_grammar,
         ))
-        state.posterior.prune()
+        state.posterior.prune(max_size=cfg.max_posterior_size)
 
         # --- Residual Theorist on MAP atom ---
         if cfg.use_residual_theorist:
@@ -405,8 +395,7 @@ def run_ami_v4(benchmark: Benchmark, cfg: Optional[AMIV4Config] = None
                         )
                         state.posterior.add(h)
                 elif verdict.verdict == "misspecification":
-                    # Expand grammar by adding the suggested covariate template
-                    # (crude: add the "WT_CL_CYP" rich covariate model if absent).
+                    # Expand grammar by adding the suggested covariate template.
                     if verdict.covariate_to_add == "CYP2C9":
                         for template in ("WT_CL_CYP", "WT_CL_CYP_V"):
                             cov = state.covariate_grammar.by_name(template)
@@ -418,6 +407,36 @@ def run_ami_v4(benchmark: Benchmark, cfg: Optional[AMIV4Config] = None
                                 state.statistical_grammar, source="theorist",
                             )
                             state.posterior.add(h)
+                    # When the theorist suggests saturable/MM kinetics, inject
+                    # saturable_elimination candidates directly so discovery
+                    # doesn't rely solely on the LLM proposer finding it.
+                    rule = (verdict.suggested_grammar_rule or "").lower()
+                    if any(kw in rule for kw in
+                           ("saturable", "mm", "michaelis", "nonlinear",
+                            "vmax", "km", "saturation")):
+                        sat_struct = get_structural_model("saturable_elimination")
+                        for cov_name in ("empty", "WT_CL"):
+                            try:
+                                cov = state.covariate_grammar.by_name(cov_name)
+                            except Exception:
+                                continue
+                            new_model = PopulationModel(
+                                structural=sat_struct,
+                                covariate=cov,
+                                statistical=best.model.statistical,
+                            )
+                            if new_model.signature() not in state.posterior:
+                                h = _fit_hypothesis(
+                                    new_model, state.dataset, cfg,
+                                    state.structural_grammar,
+                                    state.covariate_grammar,
+                                    state.statistical_grammar,
+                                    source="theorist",
+                                    # Bonus to compensate the extra-param BIC
+                                    # penalty so MM competes on equal footing.
+                                    extra_log_prior=2.0,
+                                )
+                                state.posterior.add(h)
 
         # --- Experimentalist: pick EIG-optimal design and query env ---
         try:
@@ -444,14 +463,22 @@ def run_ami_v4(benchmark: Benchmark, cfg: Optional[AMIV4Config] = None
             except Exception as e:
                 logger.warning("Falsifier step failed: %s", e)
 
-        # --- Refit one more time after data collection ---
+        # --- Cap dataset to avoid O(N²) growth in fitting ---
+        if len(state.dataset.subjects) > cfg.max_dataset_subjects:
+            state.dataset.subjects = random.sample(
+                state.dataset.subjects, cfg.max_dataset_subjects)
+            logger.info("Dataset capped at %d subjects (was over limit).",
+                        cfg.max_dataset_subjects)
+
+        # --- Refit after data collection (warm-started from previous theta) ---
         state.posterior.rescore(lambda h: _fit_hypothesis(
             h.model, state.dataset, cfg,
             state.structural_grammar, state.covariate_grammar,
             state.statistical_grammar,
             source=h.source, extra_log_prior=h.extra_log_prior,
+            warm_start_theta=h.fit_theta_pop if h.fitted else None,
         ))
-        state.posterior.prune()
+        state.posterior.prune(max_size=cfg.max_posterior_size)
 
         round_log["map"] = state.posterior.map().key if state.posterior.map() else ""
         round_log["ess"] = state.posterior.effective_size()

@@ -1,0 +1,502 @@
+/Users/khalilbraham/PKPD4/.venv/lib/python3.9/site-packages/urllib3/__init__.py:35: NotOpenSSLWarning: urllib3 v2 only supports OpenSSL 1.1.1+, currently the 'ssl' module is compiled with 'LibreSSL 2.8.3'. See: https://github.com/urllib3/urllib3/issues/3020
+  warnings.warn(
+14:53:34 [ami_v4.evaluate] INFO: === Benchmark: lung_cancer ===
+LLM call failed (attempt 1/3): claude CLI returned 1: 
+LLM call failed (attempt 2/3): claude CLI returned 1: 
+LLM call failed (attempt 3/3): claude CLI returned 1: 
+14:53:48 [ami_v4.main] INFO: Seed: S:equilibrium|C:empty|E:additive_no_bsv|F:no_force — Null anchor.
+14:53:49 [ami_v4.main] INFO: Seed: S:one_compartment|C:empty|E:prop_no_bsv|F:no_force — Basic 1-cpt oral/IV.
+14:53:49 [ami_v4.main] INFO: Seed: S:two_compartment|C:empty|E:prop_no_bsv|F:no_force — 2-cpt with distribution phase.
+14:53:50 [ami_v4.main] INFO: Seed: S:indirect_response|C:empty|E:additive_no_bsv|F:no_force — Indirect PD response.
+14:53:51 [ami_v4.main] INFO: Seed: S:tumor_chemo|C:empty|E:additive_no_bsv|F:no_force — Tumour growth + chemo kill.
+14:53:53 [ami_v4.main] INFO: Seed: S:tumor_chemo_radio|C:empty|E:additive_no_bsv|F:no_force — Tumour growth + chemo + radiation.
+14:53:55 [ami_v4.main] INFO: After seeding:
+Posterior |support|=6 H=0.007 ESS=1.01
+  #1 w=0.999 sig=S:tumor_chemo|C:empty|E:additive_no_bsv|F:no_force mse=0.01373 nll=-18.8 lprior=-5.90 levid=12.04
+  #2 w=0.001 sig=S:tumor_chemo_radio|C:empty|E:additive_no_bsv|F:no_force mse=0.01373 nll=-18.8 lprior=-6.20 levid=5.29
+  #3 w=0.000 sig=S:equilibrium|C:empty|E:additive_no_bsv|F:no_force mse=0.07643 nll=12.6 lprior=-5.65 levid=-14.81
+  #4 w=0.000 sig=S:one_compartment|C:empty|E:prop_no_bsv|F:no_force mse=1.498 nll=302599035158528.0 lprior=-5.90 levid=-302599035158534.75
+LLM call failed (attempt 1/3): claude CLI returned 1: 
+LLM call failed (attempt 2/3): claude CLI returned 1: 
+LLM call failed (attempt 3/3): claude CLI returned 1: 
+LLM call failed (attempt 1/3): claude CLI returned 1: 
+LLM call failed (attempt 2/3): claude CLI returned 1: 
+LLM call failed (attempt 3/3): claude CLI returned 1: 
+14:54:30 [ami_v4.main] INFO: Round 1 ended (ESS=1.02, t=34.9s):
+Posterior |support|=2 H=0.021 ESS=1.02
+  #1 w=0.997 sig=S:tumor_chemo|C:empty|E:additive_no_bsv|F:no_force mse=0.06131 nll=15.0 lprior=-5.90 levid=-23.40
+  #2 w=0.003 sig=S:tumor_chemo|C:empty|E:additive_no_bsv|F:exponential_decay(target=CL) mse=0.06131 nll=15.0 lprior=-6.10 levid=-28.99
+LLM call failed (attempt 1/3): claude CLI returned 1: 
+LLM call failed (attempt 2/3): claude CLI returned 1: 
+LLM call failed (attempt 3/3): claude CLI returned 1: 
+LLM call failed (attempt 1/3): claude CLI returned 1: 
+LLM call failed (attempt 2/3): claude CLI returned 1: 
+LLM call failed (attempt 3/3): claude CLI returned 1: 
+14:55:37 [ami_v4.main] INFO: Round 2 ended (ESS=1.02, t=67.2s):
+Posterior |support|=2 H=0.016 ESS=1.02
+  #1 w=0.998 sig=S:tumor_chemo|C:empty|E:additive_no_bsv|F:no_force mse=0.01644 nll=-82.6 lprior=-5.90 levid=73.54
+  #2 w=0.002 sig=S:tumor_chemo|C:empty|E:additive_no_bsv|F:exponential_decay(target=CL) mse=0.01637 nll=-82.8 lprior=-6.10 levid=67.65
+LLM call failed (attempt 1/3): claude CLI returned 1: 
+LLM call failed (attempt 2/3): claude CLI returned 1: 
+LLM call failed (attempt 3/3): claude CLI returned 1: 
+LLM call failed (attempt 1/3): claude CLI returned 1: 
+LLM call failed (attempt 2/3): claude CLI returned 1: 
+LLM call failed (attempt 3/3): claude CLI returned 1: 
+14:58:06 [ami_v4.main] INFO: Round 3 ended (ESS=1.01, t=148.9s):
+Posterior |support|=2 H=0.010 ESS=1.01
+  #1 w=0.999 sig=S:tumor_chemo|C:empty|E:additive_no_bsv|F:no_force mse=0.002746 nll=-160.0 lprior=-5.90 levid=150.42
+  #2 w=0.001 sig=S:tumor_chemo|C:empty|E:additive_no_bsv|F:exponential_decay(target=CL) mse=0.002748 nll=-160.0 lprior=-6.10 levid=144.02
+LLM call failed (attempt 1/3): claude CLI returned 1: 
+LLM call failed (attempt 2/3): claude CLI returned 1: 
+LLM call failed (attempt 3/3): claude CLI returned 1: 
+LLM call failed (attempt 1/3): claude CLI returned 1: 
+LLM call failed (attempt 2/3): claude CLI returned 1: 
+LLM call failed (attempt 3/3): claude CLI returned 1: 
+15:02:27 [ami_v4.main] INFO: Round 4 ended (ESS=1.01, t=260.6s):
+Posterior |support|=2 H=0.007 ESS=1.01
+  #1 w=0.999 sig=S:tumor_chemo|C:empty|E:additive_no_bsv|F:no_force mse=0.002542 nll=-204.5 lprior=-5.90 levid=194.57
+  #2 w=0.001 sig=S:tumor_chemo|C:empty|E:additive_no_bsv|F:exponential_decay(target=CL) mse=0.002571 nll=-204.3 lprior=-6.10 levid=187.78
+LLM call failed (attempt 1/3): claude CLI returned 1: 
+LLM call failed (attempt 2/3): claude CLI returned 1: 
+LLM call failed (attempt 3/3): claude CLI returned 1: 
+LLM call failed (attempt 1/3): claude CLI returned 1: 
+LLM call failed (attempt 2/3): claude CLI returned 1: 
+LLM call failed (attempt 3/3): claude CLI returned 1: 
+15:07:09 [ami_v4.main] INFO: Round 5 ended (ESS=1.00, t=282.4s):
+Posterior |support|=2 H=0.000 ESS=1.00
+  #1 w=1.000 sig=S:tumor_chemo|C:empty|E:additive_no_bsv|F:no_force mse=0.002705 nll=-260.7 lprior=-5.90 levid=250.39
+  #2 w=0.000 sig=S:tumor_chemo|C:empty|E:additive_no_bsv|F:exponential_decay(target=CL) mse=0.004025 nll=-252.6 lprior=-6.10 levid=235.42
+LLM call failed (attempt 1/3): claude CLI returned 1: 
+LLM call failed (attempt 2/3): claude CLI returned 1: 
+LLM call failed (attempt 3/3): claude CLI returned 1: 
+LLM call failed (attempt 1/3): claude CLI returned 1: 
+LLM call failed (attempt 2/3): claude CLI returned 1: 
+LLM call failed (attempt 3/3): claude CLI returned 1: 
+15:13:59 [ami_v4.main] INFO: Round 6 ended (ESS=1.05, t=409.5s):
+Posterior |support|=2 H=0.046 ESS=1.05
+  #1 w=0.992 sig=S:tumor_chemo|C:empty|E:additive_no_bsv|F:no_force mse=0.003283 nll=-304.8 lprior=-5.90 levid=294.19
+  #2 w=0.008 sig=S:tumor_chemo|C:empty|E:additive_no_bsv|F:exponential_decay(target=CL) mse=0.003056 nll=-307.2 lprior=-6.10 levid=289.55
+15:13:59 [ami_v4.evaluate] INFO: Benchmark lung_cancer finished: MSE=0.5618 recovered=True (runtime 1224.4s)
+15:13:59 [ami_v4.evaluate] INFO: === Benchmark: chemo_radio ===
+LLM call failed (attempt 1/3): claude CLI returned 1: 
+LLM call failed (attempt 2/3): claude CLI returned 1: 
+LLM call failed (attempt 3/3): claude CLI returned 1: 
+15:14:14 [ami_v4.main] INFO: Seed: S:equilibrium|C:empty|E:additive_no_bsv|F:no_force — Null anchor.
+15:14:14 [ami_v4.main] INFO: Seed: S:one_compartment|C:empty|E:prop_no_bsv|F:no_force — Basic 1-cpt oral/IV.
+15:14:15 [ami_v4.main] INFO: Seed: S:two_compartment|C:empty|E:prop_no_bsv|F:no_force — 2-cpt with distribution phase.
+15:14:16 [ami_v4.main] INFO: Seed: S:indirect_response|C:empty|E:additive_no_bsv|F:no_force — Indirect PD response.
+15:14:17 [ami_v4.main] INFO: Seed: S:tumor_chemo|C:empty|E:additive_no_bsv|F:no_force — Tumour growth + chemo kill.
+15:14:20 [ami_v4.main] INFO: Seed: S:tumor_chemo_radio|C:empty|E:additive_no_bsv|F:no_force — Tumour growth + chemo + radiation.
+15:14:24 [ami_v4.main] INFO: After seeding:
+Posterior |support|=6 H=0.000 ESS=1.00
+  #1 w=1.000 sig=S:equilibrium|C:empty|E:additive_no_bsv|F:no_force mse=0.02648 nll=-12.4 lprior=-5.65 levid=10.16
+  #2 w=0.000 sig=S:tumor_chemo|C:empty|E:additive_no_bsv|F:no_force mse=0.0943 nll=21.5 lprior=-5.90 levid=-28.25
+  #3 w=0.000 sig=S:tumor_chemo_radio|C:empty|E:additive_no_bsv|F:no_force mse=0.09431 nll=21.5 lprior=-6.20 levid=-35.00
+  #4 w=0.000 sig=S:one_compartment|C:empty|E:prop_no_bsv|F:no_force mse=0.4605 nll=302599035158528.0 lprior=-5.90 levid=-302599035158534.75
+LLM call failed (attempt 1/3): claude CLI returned 1: 
+LLM call failed (attempt 2/3): claude CLI returned 1: 
+LLM call failed (attempt 3/3): claude CLI returned 1: 
+LLM call failed (attempt 1/3): claude CLI returned 1: 
+LLM call failed (attempt 2/3): claude CLI returned 1: 
+LLM call failed (attempt 3/3): claude CLI returned 1: 
+15:14:55 [ami_v4.main] INFO: Round 1 ended (ESS=1.02, t=31.3s):
+Posterior |support|=2 H=0.021 ESS=1.02
+  #1 w=0.997 sig=S:equilibrium|C:empty|E:additive_no_bsv|F:no_force mse=0.06308 nll=17.7 lprior=-5.65 levid=-20.46
+  #2 w=0.003 sig=S:equilibrium|C:empty|E:additive_no_bsv|F:exponential_decay(target=CL) mse=0.06308 nll=17.7 lprior=-5.85 levid=-26.06
+LLM call failed (attempt 1/3): claude CLI returned 1: 
+LLM call failed (attempt 2/3): claude CLI returned 1: 
+LLM call failed (attempt 3/3): claude CLI returned 1: 
+LLM call failed (attempt 1/3): claude CLI returned 1: 
+LLM call failed (attempt 2/3): claude CLI returned 1: 
+LLM call failed (attempt 3/3): claude CLI returned 1: 
+15:15:25 [ami_v4.main] INFO: Round 2 ended (ESS=1.01, t=30.4s):
+Posterior |support|=2 H=0.013 ESS=1.01
+  #1 w=0.998 sig=S:equilibrium|C:empty|E:additive_no_bsv|F:no_force mse=0.09461 nll=108.3 lprior=-5.65 levid=-111.32
+  #2 w=0.002 sig=S:equilibrium|C:empty|E:additive_no_bsv|F:exponential_decay(target=CL) mse=0.09461 nll=108.3 lprior=-5.85 levid=-117.43
+LLM call failed (attempt 1/3): claude CLI returned 1: 
+LLM call failed (attempt 2/3): claude CLI returned 1: 
+LLM call failed (attempt 3/3): claude CLI returned 1: 
+LLM call failed (attempt 1/3): claude CLI returned 1: 
+LLM call failed (attempt 2/3): claude CLI returned 1: 
+LLM call failed (attempt 3/3): claude CLI returned 1: 
+15:15:54 [ami_v4.main] INFO: Round 3 ended (ESS=1.01, t=28.8s):
+Posterior |support|=2 H=0.010 ESS=1.01
+  #1 w=0.999 sig=S:equilibrium|C:empty|E:additive_no_bsv|F:no_force mse=0.08732 nll=126.0 lprior=-5.65 levid=-129.26
+  #2 w=0.001 sig=S:equilibrium|C:empty|E:additive_no_bsv|F:exponential_decay(target=CL) mse=0.08732 nll=126.0 lprior=-5.85 levid=-135.70
+LLM call failed (attempt 1/3): claude CLI returned 1: 
+LLM call failed (attempt 2/3): claude CLI returned 1: 
+LLM call failed (attempt 3/3): claude CLI returned 1: 
+15:16:20 [ami_v4.main] INFO: Round 4 ended (ESS=1.01, t=25.7s):
+Posterior |support|=2 H=0.008 ESS=1.01
+  #1 w=0.999 sig=S:equilibrium|C:empty|E:additive_no_bsv|F:no_force mse=0.08358 nll=145.2 lprior=-22.56 levid=-148.57
+  #2 w=0.001 sig=S:equilibrium|C:empty|E:additive_no_bsv|F:exponential_decay(target=CL) mse=0.08358 nll=145.2 lprior=-22.76 levid=-155.26
+LLM call failed (attempt 1/3): claude CLI returned 1: 
+LLM call failed (attempt 2/3): claude CLI returned 1: 
+LLM call failed (attempt 3/3): claude CLI returned 1: 
+LLM call failed (attempt 1/3): claude CLI returned 1: 
+LLM call failed (attempt 2/3): claude CLI returned 1: 
+LLM call failed (attempt 3/3): claude CLI returned 1: 
+15:16:49 [ami_v4.main] INFO: Round 5 ended (ESS=1.01, t=29.3s):
+Posterior |support|=2 H=0.007 ESS=1.01
+  #1 w=0.999 sig=S:equilibrium|C:empty|E:additive_no_bsv|F:no_force mse=0.0928 nll=228.2 lprior=-22.56 levid=-231.67
+  #2 w=0.001 sig=S:equilibrium|C:empty|E:additive_no_bsv|F:exponential_decay(target=CL) mse=0.0928 nll=228.2 lprior=-22.76 levid=-238.57
+LLM call failed (attempt 1/3): claude CLI returned 1: 
+LLM call failed (attempt 2/3): claude CLI returned 1: 
+LLM call failed (attempt 3/3): claude CLI returned 1: 
+LLM call failed (attempt 1/3): claude CLI returned 1: 
+LLM call failed (attempt 2/3): claude CLI returned 1: 
+LLM call failed (attempt 3/3): claude CLI returned 1: 
+15:17:20 [ami_v4.main] INFO: Round 6 ended (ESS=1.01, t=30.5s):
+Posterior |support|=2 H=0.006 ESS=1.01
+  #1 w=0.999 sig=S:equilibrium|C:empty|E:additive_no_bsv|F:no_force mse=0.08934 nll=247.2 lprior=-22.56 levid=-250.76
+  #2 w=0.001 sig=S:equilibrium|C:empty|E:additive_no_bsv|F:exponential_decay(target=CL) mse=0.08934 nll=247.2 lprior=-22.76 levid=-257.82
+15:17:20 [ami_v4.evaluate] INFO: Benchmark chemo_radio finished: MSE=0.04112 recovered=False (runtime 200.9s)
+15:17:20 [ami_v4.evaluate] INFO: === Benchmark: warfarin ===
+LLM call failed (attempt 1/3): claude CLI returned 1: 
+LLM call failed (attempt 2/3): claude CLI returned 1: 
+LLM call failed (attempt 3/3): claude CLI returned 1: 
+15:17:35 [ami_v4.main] INFO: Seed: S:equilibrium|C:empty|E:additive_no_bsv|F:no_force — Null anchor.
+15:17:35 [ami_v4.main] INFO: Seed: S:one_compartment|C:empty|E:prop_no_bsv|F:no_force — Basic 1-cpt oral/IV.
+15:17:35 [ami_v4.main] INFO: Seed: S:two_compartment|C:empty|E:prop_no_bsv|F:no_force — 2-cpt with distribution phase.
+15:17:38 [ami_v4.main] INFO: Seed: S:indirect_response|C:empty|E:additive_no_bsv|F:no_force — Indirect PD response.
+15:17:39 [ami_v4.main] INFO: Seed: S:tumor_chemo|C:empty|E:additive_no_bsv|F:no_force — Tumour growth + chemo kill.
+15:17:40 [ami_v4.main] INFO: Seed: S:tumor_chemo_radio|C:empty|E:additive_no_bsv|F:no_force — Tumour growth + chemo + radiation.
+15:17:42 [ami_v4.main] INFO: After seeding:
+Posterior |support|=6 H=0.000 ESS=1.00
+  #1 w=1.000 sig=S:equilibrium|C:empty|E:additive_no_bsv|F:no_force mse=0.05556 nll=3.5 lprior=-5.65 levid=-6.05
+  #2 w=0.000 sig=S:tumor_chemo|C:empty|E:additive_no_bsv|F:no_force mse=0.4195 nll=306.8 lprior=-5.90 levid=-314.34
+  #3 w=0.000 sig=S:tumor_chemo_radio|C:empty|E:additive_no_bsv|F:no_force mse=0.4195 nll=306.8 lprior=-6.20 levid=-321.85
+  #4 w=0.000 sig=S:one_compartment|C:empty|E:prop_no_bsv|F:no_force mse=228.7 nll=4008.4 lprior=-5.90 levid=-4015.87
+LLM call failed (attempt 1/3): claude CLI returned 1: 
+LLM call failed (attempt 2/3): claude CLI returned 1: 
+LLM call failed (attempt 3/3): claude CLI returned 1: 
+LLM call failed (attempt 1/3): claude CLI returned 1: 
+LLM call failed (attempt 2/3): claude CLI returned 1: 
+LLM call failed (attempt 3/3): claude CLI returned 1: 
+15:18:12 [ami_v4.main] INFO: Round 1 ended (ESS=1.33, t=30.8s):
+Posterior |support|=3 H=0.287 ESS=1.33
+  #1 w=0.935 sig=S:equilibrium|C:empty|E:additive_no_bsv|F:no_force mse=0.05333 nll=5.1 lprior=-5.65 levid=-8.11
+  #2 w=0.034 sig=S:equilibrium|C:CL~allometric[WT]|CL~categorical[CYP2C9]|E:additive_no_bsv|F:no_force mse=0.05333 nll=5.1 lprior=-5.90 levid=-11.16
+  #3 w=0.031 sig=S:equilibrium|C:CL~allometric[WT]|V~allometric[WT]|CL~categorical[CYP2C9]|E:additive_no_bsv|F:no_force mse=0.05333 nll=5.1 lprior=-6.00 levid=-11.16
+LLM call failed (attempt 1/3): claude CLI returned 1: 
+LLM call failed (attempt 2/3): claude CLI returned 1: 
+LLM call failed (attempt 3/3): claude CLI returned 1: 
+LLM call failed (attempt 1/3): claude CLI returned 1: 
+LLM call failed (attempt 2/3): claude CLI returned 1: 
+LLM call failed (attempt 3/3): claude CLI returned 1: 
+15:18:44 [ami_v4.main] INFO: Dataset capped at 120 subjects (was over limit).
+15:18:44 [ami_v4.main] INFO: Round 2 ended (ESS=1.29, t=31.9s):
+Posterior |support|=3 H=0.258 ESS=1.29
+  #1 w=0.943 sig=S:equilibrium|C:empty|E:additive_no_bsv|F:no_force mse=0.0533 nll=6.7 lprior=-5.65 levid=-9.85
+  #2 w=0.030 sig=S:equilibrium|C:CL~allometric[WT]|CL~categorical[CYP2C9]|E:additive_no_bsv|F:no_force mse=0.0533 nll=6.7 lprior=-5.90 levid=-13.05
+  #3 w=0.027 sig=S:equilibrium|C:CL~allometric[WT]|V~allometric[WT]|CL~categorical[CYP2C9]|E:additive_no_bsv|F:no_force mse=0.0533 nll=6.7 lprior=-6.00 levid=-13.05
+LLM call failed (attempt 1/3): claude CLI returned 1: 
+LLM call failed (attempt 2/3): claude CLI returned 1: 
+LLM call failed (attempt 3/3): claude CLI returned 1: 
+LLM call failed (attempt 1/3): claude CLI returned 1: 
+LLM call failed (attempt 2/3): claude CLI returned 1: 
+LLM call failed (attempt 3/3): claude CLI returned 1: 
+15:19:15 [ami_v4.main] INFO: Dataset capped at 120 subjects (was over limit).
+15:19:16 [ami_v4.main] INFO: Round 3 ended (ESS=1.29, t=31.2s):
+Posterior |support|=3 H=0.258 ESS=1.29
+  #1 w=0.943 sig=S:equilibrium|C:empty|E:additive_no_bsv|F:no_force mse=0.05149 nll=0.6 lprior=-5.65 levid=-3.80
+  #2 w=0.030 sig=S:equilibrium|C:CL~allometric[WT]|CL~categorical[CYP2C9]|E:additive_no_bsv|F:no_force mse=0.05149 nll=0.6 lprior=-5.90 levid=-7.00
+  #3 w=0.027 sig=S:equilibrium|C:CL~allometric[WT]|V~allometric[WT]|CL~categorical[CYP2C9]|E:additive_no_bsv|F:no_force mse=0.05149 nll=0.6 lprior=-6.00 levid=-7.00
+LLM call failed (attempt 1/3): claude CLI returned 1: 
+LLM call failed (attempt 2/3): claude CLI returned 1: 
+LLM call failed (attempt 3/3): claude CLI returned 1: 
+LLM call failed (attempt 1/3): claude CLI returned 1: 
+LLM call failed (attempt 2/3): claude CLI returned 1: 
+LLM call failed (attempt 3/3): claude CLI returned 1: 
+15:19:44 [ami_v4.main] INFO: Dataset capped at 120 subjects (was over limit).
+15:19:44 [ami_v4.main] WARNING: Fit failed for S:equilibrium|C:empty|E:additive_no_bsv|F:no_force: The size of tensor a (10) must match the size of tensor b (5) at non-singleton dimension 0
+15:19:44 [ami_v4.main] WARNING: Fit failed for S:equilibrium|C:CL~allometric[WT]|CL~categorical[CYP2C9]|E:additive_no_bsv|F:no_force: The size of tensor a (10) must match the size of tensor b (5) at non-singleton dimension 0
+15:19:44 [ami_v4.main] WARNING: Fit failed for S:equilibrium|C:CL~allometric[WT]|V~allometric[WT]|CL~categorical[CYP2C9]|E:additive_no_bsv|F:no_force: The size of tensor a (10) must match the size of tensor b (5) at non-singleton dimension 0
+15:19:44 [ami_v4.main] INFO: Round 4 ended (ESS=3.00, t=28.6s):
+Posterior |support|=3 H=1.099 ESS=3.00
+  #1 w=0.333 sig=S:equilibrium|C:empty|E:additive_no_bsv|F:no_force mse=inf nll=inf lprior=-inf levid=-inf
+  #2 w=0.333 sig=S:equilibrium|C:CL~allometric[WT]|CL~categorical[CYP2C9]|E:additive_no_bsv|F:no_force mse=inf nll=inf lprior=-inf levid=-inf
+  #3 w=0.333 sig=S:equilibrium|C:CL~allometric[WT]|V~allometric[WT]|CL~categorical[CYP2C9]|E:additive_no_bsv|F:no_force mse=inf nll=inf lprior=-inf levid=-inf
+LLM call failed (attempt 1/3): claude CLI returned 1: 
+LLM call failed (attempt 2/3): claude CLI returned 1: 
+LLM call failed (attempt 3/3): claude CLI returned 1: 
+15:19:59 [ami_v4.main] INFO: Dataset capped at 120 subjects (was over limit).
+15:19:59 [ami_v4.main] WARNING: Fit failed for S:equilibrium|C:empty|E:additive_no_bsv|F:no_force: The size of tensor a (10) must match the size of tensor b (5) at non-singleton dimension 0
+15:19:59 [ami_v4.main] WARNING: Fit failed for S:equilibrium|C:CL~allometric[WT]|CL~categorical[CYP2C9]|E:additive_no_bsv|F:no_force: The size of tensor a (10) must match the size of tensor b (5) at non-singleton dimension 0
+15:19:59 [ami_v4.main] WARNING: Fit failed for S:equilibrium|C:CL~allometric[WT]|V~allometric[WT]|CL~categorical[CYP2C9]|E:additive_no_bsv|F:no_force: The size of tensor a (10) must match the size of tensor b (5) at non-singleton dimension 0
+15:19:59 [ami_v4.main] INFO: Round 5 ended (ESS=3.00, t=15.1s):
+Posterior |support|=3 H=1.099 ESS=3.00
+  #1 w=0.333 sig=S:equilibrium|C:empty|E:additive_no_bsv|F:no_force mse=inf nll=inf lprior=-inf levid=-inf
+  #2 w=0.333 sig=S:equilibrium|C:CL~allometric[WT]|CL~categorical[CYP2C9]|E:additive_no_bsv|F:no_force mse=inf nll=inf lprior=-inf levid=-inf
+  #3 w=0.333 sig=S:equilibrium|C:CL~allometric[WT]|V~allometric[WT]|CL~categorical[CYP2C9]|E:additive_no_bsv|F:no_force mse=inf nll=inf lprior=-inf levid=-inf
+LLM call failed (attempt 1/3): claude CLI returned 1: 
+LLM call failed (attempt 2/3): claude CLI returned 1: 
+LLM call failed (attempt 3/3): claude CLI returned 1: 
+15:20:17 [ami_v4.main] INFO: Dataset capped at 120 subjects (was over limit).
+15:20:17 [ami_v4.main] WARNING: Fit failed for S:equilibrium|C:empty|E:additive_no_bsv|F:no_force: The size of tensor a (5) must match the size of tensor b (10) at non-singleton dimension 0
+15:20:17 [ami_v4.main] WARNING: Fit failed for S:equilibrium|C:CL~allometric[WT]|CL~categorical[CYP2C9]|E:additive_no_bsv|F:no_force: The size of tensor a (5) must match the size of tensor b (10) at non-singleton dimension 0
+15:20:17 [ami_v4.main] WARNING: Fit failed for S:equilibrium|C:CL~allometric[WT]|V~allometric[WT]|CL~categorical[CYP2C9]|E:additive_no_bsv|F:no_force: The size of tensor a (5) must match the size of tensor b (10) at non-singleton dimension 0
+15:20:17 [ami_v4.main] INFO: Round 6 ended (ESS=3.00, t=17.6s):
+Posterior |support|=3 H=1.099 ESS=3.00
+  #1 w=0.333 sig=S:equilibrium|C:empty|E:additive_no_bsv|F:no_force mse=inf nll=inf lprior=-inf levid=-inf
+  #2 w=0.333 sig=S:equilibrium|C:CL~allometric[WT]|CL~categorical[CYP2C9]|E:additive_no_bsv|F:no_force mse=inf nll=inf lprior=-inf levid=-inf
+  #3 w=0.333 sig=S:equilibrium|C:CL~allometric[WT]|V~allometric[WT]|CL~categorical[CYP2C9]|E:additive_no_bsv|F:no_force mse=inf nll=inf lprior=-inf levid=-inf
+15:20:17 [ami_v4.evaluate] INFO: Benchmark warfarin finished: MSE=inf recovered=False (runtime 177.3s)
+15:20:17 [ami_v4.evaluate] INFO: === Benchmark: plankton ===
+LLM call failed (attempt 1/3): claude CLI returned 1: 
+LLM call failed (attempt 2/3): claude CLI returned 1: 
+LLM call failed (attempt 3/3): claude CLI returned 1: 
+15:20:32 [ami_v4.main] INFO: Seed: S:equilibrium|C:empty|E:additive_no_bsv|F:no_force — Null anchor.
+15:20:32 [ami_v4.main] INFO: Seed: S:one_compartment|C:empty|E:prop_no_bsv|F:no_force — Basic 1-cpt oral/IV.
+15:20:33 [ami_v4.main] INFO: Seed: S:two_compartment|C:empty|E:prop_no_bsv|F:no_force — 2-cpt with distribution phase.
+15:20:34 [ami_v4.main] INFO: Seed: S:indirect_response|C:empty|E:additive_no_bsv|F:no_force — Indirect PD response.
+15:20:36 [ami_v4.main] INFO: Seed: S:tumor_chemo|C:empty|E:additive_no_bsv|F:no_force — Tumour growth + chemo kill.
+15:20:40 [ami_v4.main] INFO: Seed: S:tumor_chemo_radio|C:empty|E:additive_no_bsv|F:no_force — Tumour growth + chemo + radiation.
+15:20:46 [ami_v4.main] INFO: After seeding:
+Posterior |support|=6 H=0.000 ESS=1.00
+  #1 w=1.000 sig=S:equilibrium|C:empty|E:additive_no_bsv|F:no_force mse=0.002498 nll=-32.5 lprior=-5.65 levid=30.15
+  #2 w=0.000 sig=S:tumor_chemo|C:empty|E:additive_no_bsv|F:no_force mse=1.003 nll=634.4 lprior=-5.90 levid=-641.57
+  #3 w=0.000 sig=S:tumor_chemo_radio|C:empty|E:additive_no_bsv|F:no_force mse=1.003 nll=634.4 lprior=-6.20 levid=-648.76
+  #4 w=0.000 sig=S:one_compartment|C:empty|E:prop_no_bsv|F:no_force mse=7.44e-07 nll=4463819776.0 lprior=-5.90 levid=-4463819783.18
+LLM call failed (attempt 1/3): claude CLI returned 1: 
+LLM call failed (attempt 2/3): claude CLI returned 1: 
+LLM call failed (attempt 3/3): claude CLI returned 1: 
+LLM call failed (attempt 1/3): claude CLI returned 1: 
+LLM call failed (attempt 2/3): claude CLI returned 1: 
+LLM call failed (attempt 3/3): claude CLI returned 1: 
+15:21:14 [ami_v4.main] WARNING: Fit failed for S:equilibrium|C:empty|E:additive_no_bsv|F:no_force: The size of tensor a (30) must match the size of tensor b (20) at non-singleton dimension 0
+15:21:46 [ami_v4.main] INFO: Round 1 ended (ESS=1.00, t=59.9s):
+Posterior |support|=2 H=-0.000 ESS=1.00
+  #1 w=1.000 sig=S:tumor_chemo|C:empty|E:additive_no_bsv|F:no_force mse=1.001 nll=2216.2 lprior=-5.90 levid=-2225.23
+  #2 w=0.000 sig=S:equilibrium|C:empty|E:additive_no_bsv|F:no_force mse=inf nll=inf lprior=-inf levid=-inf
+LLM call failed (attempt 1/3): claude CLI returned 1: 
+LLM call failed (attempt 2/3): claude CLI returned 1: 
+LLM call failed (attempt 3/3): claude CLI returned 1: 
+LLM call failed (attempt 1/3): claude CLI returned 1: 
+LLM call failed (attempt 2/3): claude CLI returned 1: 
+LLM call failed (attempt 3/3): claude CLI returned 1: 
+15:22:14 [ami_v4.main] WARNING: Fit failed for S:equilibrium|C:empty|E:additive_no_bsv|F:no_force: The size of tensor a (30) must match the size of tensor b (20) at non-singleton dimension 0
+15:23:09 [ami_v4.main] INFO: Round 2 ended (ESS=1.00, t=83.3s):
+Posterior |support|=2 H=-0.000 ESS=1.00
+  #1 w=1.000 sig=S:tumor_chemo|C:empty|E:additive_no_bsv|F:no_force mse=1.001 nll=3797.6 lprior=-5.90 levid=-3807.49
+  #2 w=0.000 sig=S:equilibrium|C:empty|E:additive_no_bsv|F:no_force mse=inf nll=inf lprior=-inf levid=-inf
+LLM call failed (attempt 1/3): claude CLI returned 1: 
+LLM call failed (attempt 2/3): claude CLI returned 1: 
+LLM call failed (attempt 3/3): claude CLI returned 1: 
+LLM call failed (attempt 1/3): claude CLI returned 1: 
+LLM call failed (attempt 2/3): claude CLI returned 1: 
+LLM call failed (attempt 3/3): claude CLI returned 1: 
+15:23:39 [ami_v4.main] WARNING: Fit failed for S:equilibrium|C:empty|E:additive_no_bsv|F:no_force: The size of tensor a (30) must match the size of tensor b (20) at non-singleton dimension 0
+15:24:57 [ami_v4.main] INFO: Round 3 ended (ESS=1.00, t=108.4s):
+Posterior |support|=2 H=-0.000 ESS=1.00
+  #1 w=1.000 sig=S:tumor_chemo|C:empty|E:additive_no_bsv|F:no_force mse=1.001 nll=5379.1 lprior=-5.90 levid=-5389.49
+  #2 w=0.000 sig=S:equilibrium|C:empty|E:additive_no_bsv|F:no_force mse=inf nll=inf lprior=-inf levid=-inf
+LLM call failed (attempt 1/3): claude CLI returned 1: 
+LLM call failed (attempt 2/3): claude CLI returned 1: 
+LLM call failed (attempt 3/3): claude CLI returned 1: 
+LLM call failed (attempt 1/3): claude CLI returned 1: 
+LLM call failed (attempt 2/3): claude CLI returned 1: 
+LLM call failed (attempt 3/3): claude CLI returned 1: 
+15:25:27 [ami_v4.main] WARNING: Fit failed for S:equilibrium|C:empty|E:additive_no_bsv|F:no_force: The size of tensor a (30) must match the size of tensor b (20) at non-singleton dimension 0
+15:26:29 [ami_v4.main] INFO: Round 4 ended (ESS=1.00, t=91.3s):
+Posterior |support|=2 H=-0.000 ESS=1.00
+  #1 w=1.000 sig=S:tumor_chemo|C:empty|E:additive_no_bsv|F:no_force mse=1 nll=6960.2 lprior=-5.90 levid=-6970.95
+  #2 w=0.000 sig=S:equilibrium|C:empty|E:additive_no_bsv|F:no_force mse=inf nll=inf lprior=-inf levid=-inf
+LLM call failed (attempt 1/3): claude CLI returned 1: 
+LLM call failed (attempt 2/3): claude CLI returned 1: 
+LLM call failed (attempt 3/3): claude CLI returned 1: 
+LLM call failed (attempt 1/3): claude CLI returned 1: 
+LLM call failed (attempt 2/3): claude CLI returned 1: 
+LLM call failed (attempt 3/3): claude CLI returned 1: 
+15:26:58 [ami_v4.main] WARNING: Fit failed for S:equilibrium|C:empty|E:additive_no_bsv|F:no_force: The size of tensor a (30) must match the size of tensor b (20) at non-singleton dimension 0
+15:29:06 [ami_v4.main] INFO: Round 5 ended (ESS=1.00, t=156.8s):
+Posterior |support|=2 H=-0.000 ESS=1.00
+  #1 w=1.000 sig=S:tumor_chemo|C:empty|E:additive_no_bsv|F:no_force mse=1 nll=8541.3 lprior=-5.90 levid=-8552.40
+  #2 w=0.000 sig=S:equilibrium|C:empty|E:additive_no_bsv|F:no_force mse=inf nll=inf lprior=-inf levid=-inf
+LLM call failed (attempt 1/3): claude CLI returned 1: 
+LLM call failed (attempt 2/3): claude CLI returned 1: 
+LLM call failed (attempt 3/3): claude CLI returned 1: 
+LLM call failed (attempt 1/3): claude CLI returned 1: 
+LLM call failed (attempt 2/3): claude CLI returned 1: 
+LLM call failed (attempt 3/3): claude CLI returned 1: 
+15:29:35 [ami_v4.main] WARNING: Fit failed for S:equilibrium|C:empty|E:additive_no_bsv|F:no_force: The size of tensor a (30) must match the size of tensor b (20) at non-singleton dimension 0
+15:32:15 [ami_v4.main] INFO: Round 6 ended (ESS=1.00, t=189.4s):
+Posterior |support|=2 H=-0.000 ESS=1.00
+  #1 w=1.000 sig=S:tumor_chemo|C:empty|E:additive_no_bsv|F:no_force mse=1 nll=10122.9 lprior=-5.90 levid=-10134.19
+  #2 w=0.000 sig=S:equilibrium|C:empty|E:additive_no_bsv|F:no_force mse=inf nll=inf lprio15:39:47 [ami_v4.main] INFO: Dataset capped at 120 subjects (was over limit).
+15:43:50 [ami_v4.main] INFO: Round 3 ended (ESS=1.00, t=1067.5s):
+Posterior |support|=2 H=0.000 ESS=1.00
+  #1 w=1.000 sig=S:two_compartment|C:CL~allometric[WT]|V~allometric[WT]|CL~categorical[CYP2C9]|E:prop_no_bsv|F:no_force mse=0.1443 nll=4475.5 lprior=-10.25 levid=-4495.43
+  #2 w=0.000 sig=S:two_compartment|C:CL~allometric[WT]|CL~categorical[CYP2C9]|E:prop_no_bsv|F:no_force mse=0.2037 nll=4786.4 lprior=-9.75 levid=-4806.36
+LLM call failed (attempt 1/3): claude CLI returned 1: 
+LLM call failed (attempt 2/3): claude CLI returned 1: 
+LLM call failed (attempt 3/3): claude CLI returned 1: 
+LLM call failed (attempt 1/3): claude CLI returned 1: 
+LLM call failed (attempt 2/3): claude CLI returned 1: 
+LLM call failed (attempt 3/3): claude CLI returned 1: 
+15:56:57 [ami_v4.main] INFO: Dataset capped at 120 subjects (was over limit).
+16:01:13 [ami_v4.main] INFO: Round 4 ended (ESS=1.00, t=1043.9s):
+Posterior |support|=2 H=0.000 ESS=1.00
+  #1 w=1.000 sig=S:two_compartment|C:CL~allometric[WT]|V~allometric[WT]|CL~categorical[CYP2C9]|E:prop_no_bsv|F:no_force mse=0.1353 nll=3657.1 lprior=-10.25 levid=-3677.14
+  #2 w=0.000 sig=S:two_compartment|C:CL~allometric[WT]|CL~categorical[CYP2C9]|E:prop_no_bsv|F:no_force mse=0.1931 nll=3981.3 lprior=-9.75 levid=-4001.41
+LLM call failed (attempt 1/3): claude CLI returned 1: 
+LLM call failed (attempt 2/3): claude CLI returned 1: 
+LLM call failed (attempt 3/3): claude CLI returned 1: 
+LLM call failed (attempt 1/3): claude CLI returned 1: 
+LLM call failed (attempt 2/3): claude CLI returned 1: 
+LLM call failed (attempt 3/3): claude CLI returned 1: 
+16:15:03 [ami_v4.main] INFO: Dataset capped at 120 subjects (was over limit).
+16:19:22 [ami_v4.main] INFO: Round 5 ended (ESS=1.00, t=1088.7s):
+Posterior |support|=2 H=0.000 ESS=1.00
+  #1 w=1.000 sig=S:two_compartment|C:CL~allometric[WT]|V~allometric[WT]|CL~categorical[CYP2C9]|E:prop_no_bsv|F:no_force mse=0.1499 nll=3688.2 lprior=-10.25 levid=-3708.21
+  #2 w=0.000 sig=S:two_compartment|C:CL~allometric[WT]|CL~categorical[CYP2C9]|E:prop_no_bsv|F:no_force mse=0.2216 nll=4067.7 lprior=-9.75 levid=-4087.66
+LLM call failed (attempt 1/3): claude CLI returned 1: 
+LLM call failed (attempt 2/3): claude CLI returned 1: 
+LLM call failed (attempt 3/3): claude CLI returned 1: 
+LLM call failed (attempt 1/3): claude CLI returned 1: 
+LLM call failed (attempt 2/3): claude CLI returned 1: 
+LLM call failed (attempt 3/3): claude CLI returned 1: 
+16:33:42 [ami_v4.main] INFO: Dataset capped at 120 subjects (was over limit).
+16:38:21 [ami_v4.main] INFO: Round 6 ended (ESS=1.00, t=1138.4s):
+Posterior |support|=2 H=0.000 ESS=1.00
+  #1 w=1.000 sig=S:two_compartment|C:CL~allometric[WT]|V~allometric[WT]|CL~categorical[CYP2C9]|E:prop_no_bsv|F:no_force mse=0.1327 nll=3759.4 lprior=-10.25 levid=-3779.34
+  #2 w=0.000 sig=S:two_compartment|C:CL~allometric[WT]|CL~categorical[CYP2C9]|E:prop_no_bsv|F:no_force mse=0.1956 nll=4097.1 lprior=-9.75 levid=-4117.03
+16:38:21 [ami_v4.evaluate] INFO: Benchmark phenytoin finished: MSE=0.1274 recovered=False (runtime 5515.6s)
+16:38:21 [ami_v4.evaluate] INFO: === Benchmark: vancomycin ===
+LLM call failed (attempt 1/3): claude CLI returned 1: 
+LLM call failed (attempt 2/3): claude CLI returned 1: 
+LLM call failed (attempt 3/3): claude CLI returned 1: 
+16:38:35 [ami_v4.main] INFO: Seed: S:equilibrium|C:empty|E:additive_no_bsv|F:no_force — Null anchor.
+16:38:35 [ami_v4.main] INFO: Seed: S:one_compartment|C:empty|E:prop_no_bsv|F:no_force — Basic 1-cpt oral/IV.
+16:38:37 [ami_v4.main] INFO: Seed: S:two_compartment|C:empty|E:prop_no_bsv|F:no_force — 2-cpt with distribution phase.
+16:38:41 [ami_v4.main] INFO: Seed: S:saturable_elimination|C:empty|E:prop_no_bsv|F:no_force — Michaelis-Menten elimination.
+16:38:43 [ami_v4.main] INFO: Seed: S:indirect_response|C:empty|E:additive_no_bsv|F:no_force — Indirect PD response.
+16:38:44 [ami_v4.main] INFO: Seed: S:tumor_chemo|C:empty|E:additive_no_bsv|F:no_force — Tumour growth + chemo kill.
+16:38:45 [ami_v4.main] INFO: Seed: S:tumor_chemo_radio|C:empty|E:additive_no_bsv|F:no_force — Tumour growth + chemo + radiation.
+16:38:46 [ami_v4.main] INFO: After seeding:
+Posterior |support|=7 H=-0.000 ESS=1.00
+  #1 w=1.000 sig=S:two_compartment|C:empty|E:prop_no_bsv|F:no_force mse=37.28 nll=931.5 lprior=-8.50 levid=-944.39
+  #2 w=0.000 sig=S:equilibrium|C:empty|E:additive_no_bsv|F:no_force mse=261.5 nll=254170.2 lprior=-6.25 levid=-254172.80
+  #3 w=0.000 sig=S:one_compartment|C:empty|E:prop_no_bsv|F:no_force mse=180.3 nll=2251.4 lprior=-7.50 levid=-2259.14
+  #4 w=0.000 sig=S:saturable_elimination|C:empty|E:prop_no_bsv|F:no_force mse=933.9 nll=4580.4 lprior=-8.00 levid=-4590.68
+LLM call failed (attempt 1/3): claude CLI returned 1: 
+LLM call failed (attempt 2/3): claude CLI returned 1: 
+LLM call failed (attempt 3/3): claude CLI returned 1: 
+LLM call failed (attempt 1/3): claude CLI returned 1: 
+LLM call failed (attempt 2/3): claude CLI returned 1: 
+LLM call failed (attempt 3/3): claude CLI returned 1: 
+16:39:23 [ami_v4.main] INFO: Round 1 ended (ESS=1.00, t=36.8s):
+Posterior |support|=2 H=0.000 ESS=1.00
+  #1 w=1.000 sig=S:two_compartment|C:empty|E:prop_no_bsv|F:exponential_decay(target=CL) mse=33.87 nll=3763.5 lprior=-9.50 levid=-3785.42
+  #2 w=0.000 sig=S:two_compartment|C:empty|E:prop_no_bsv|F:no_force mse=35.2 nll=3906.1 lprior=-8.50 levid=-3921.78
+LLM call failed (attempt 1/3): claude CLI returned 1: 
+LLM call failed (attempt 2/3): claude CLI returned 1: 
+LLM call failed (attempt 3/3): claude CLI returned 1: 
+LLM call failed (attempt 1/3): claude CLI returned 1: 
+LLM call failed (attempt 2/3): claude CLI returned 1: 
+LLM call failed (attempt 3/3): claude CLI returned 1: 
+16:40:01 [ami_v4.main] INFO: Dataset capped at 120 subjects (was over limit).
+16:40:09 [ami_v4.main] INFO: Round 2 ended (ESS=1.00, t=46.2s):
+Posterior |support|=2 H=0.000 ESS=1.00
+  #1 w=1.000 sig=S:two_compartment|C:empty|E:prop_no_bsv|F:exponential_decay(target=CL) mse=44.18 nll=6036.4 lprior=-9.50 levid=-6059.99
+  #2 w=0.000 sig=S:two_compartment|C:empty|E:prop_no_bsv|F:no_force mse=45.53 nll=6234.7 lprior=-8.50 levid=-6251.54
+LLM call failed (attempt 1/3): claude CLI returned 1: 
+LLM call failed (attempt 2/3): claude CLI returned 1: 
+LLM call failed (attempt 3/3): claude CLI returned 1: 
+LLM call failed (attempt 1/3): claude CLI returned 1: 
+LLM call failed (attempt 2/3): claude CLI returned 1: 
+LLM call failed (attempt 3/3): claude CLI returned 1: 
+16:40:53 [ami_v4.main] INFO: Dataset capped at 120 subjects (was over limit).
+16:41:01 [ami_v4.main] INFO: Round 3 ended (ESS=1.00, t=51.7s):
+Posterior |support|=2 H=0.000 ESS=1.00
+  #1 w=1.000 sig=S:two_compartment|C:empty|E:prop_no_bsv|F:exponential_decay(target=CL) mse=44.88 nll=5727.0 lprior=-9.50 levid=-5750.59
+  #2 w=0.000 sig=S:two_compartment|C:empty|E:prop_no_bsv|F:no_force mse=45.3 nll=5853.1 lprior=-8.50 levid=-5869.96
+LLM call failed (attempt 1/3): claude CLI returned 1: 
+LLM call failed (attempt 2/3): claude CLI returned 1: 
+LLM call failed (attempt 3/3): claude CLI returned 1: 
+LLM call failed (attempt 1/3): claude CLI returned 1: 
+LLM call failed (attempt 2/3): claude CLI returned 1: 
+LLM call failed (attempt 3/3): claude CLI returned 1: 
+16:41:41 [ami_v4.main] INFO: Dataset capped at 120 subjects (was over limit).
+16:41:50 [ami_v4.main] INFO: Round 4 ended (ESS=1.00, t=48.6s):
+Posterior |support|=2 H=0.000 ESS=1.00
+  #1 w=1.000 sig=S:two_compartment|C:CL~allometric[WT]|V~allometric[WT]|CL~categorical[CYP2C9]|E:prop_no_bsv|F:exponential_decay(target=CL) mse=29.4 nll=5011.6 lprior=-11.25 levid=-5038.57
+  #2 w=0.000 sig=S:two_compartment|C:empty|E:prop_no_bsv|F:exponential_decay(target=CL) mse=50.92 nll=5473.1 lprior=-9.50 levid=-5496.62
+LLM call failed (attempt 1/3): claude CLI returned 1: 
+LLM call failed (attempt 2/3): claude CLI returned 1: 
+LLM call failed (attempt 3/3): claude CLI returned 1: 
+LLM call failed (attempt 1/3): claude CLI returned 1: 
+LLM call failed (attempt 2/3): claude CLI returned 1: 
+LLM call failed (attempt 3/3): claude CLI returned 1: 
+16:42:30 [ami_v4.main] INFO: Dataset capped at 120 subjects (was over limit).
+16:42:37 [ami_v4.main] INFO: Round 5 ended (ESS=1.34, t=47.1s):
+Posterior |support|=2 H=0.295 ESS=1.34
+  #1 w=0.913 sig=S:two_compartment|C:empty|E:prop_no_bsv|F:exponential_decay(target=CL) mse=51.18 nll=5948.9 lprior=-9.50 levid=-5972.47
+  #2 w=0.087 sig=S:two_compartment|C:CL~allometric[WT]|V~allometric[WT]|CL~categorical[CYP2C9]|E:prop_no_bsv|F:exponential_decay(target=CL) mse=34.5 nll=5946.1 lprior=-11.25 levid=-5973.08
+LLM call failed (attempt 1/3): claude CLI returned 1: 
+LLM call failed (attempt 2/3): claude CLI returned 1: 
+LLM call failed (attempt 3/3): claude CLI returned 1: 
+LLM call failed (attempt 1/3): claude CLI returned 1: 
+LLM call failed (attempt 2/3): claude CLI returned 1: 
+LLM call failed (attempt 3/3): claude CLI returned 1: 
+16:43:17 [ami_v4.main] INFO: Dataset capped at 120 subjects (was over limit).
+16:53:34 [ami_v4.main] INFO: Round 6 ended (ESS=1.00, t=657.6s):
+Posterior |support|=2 H=0.000 ESS=1.00
+  #1 w=1.000 sig=S:two_compartment|C:empty|E:prop_no_bsv|F:exponential_decay(target=CL) mse=49.72 nll=5760.7 lprior=-9.50 levid=-5784.44
+  #2 w=0.000 sig=S:two_compartment|C:CL~allometric[WT]|V~allometric[WT]|CL~categorical[CYP2C9]|E:prop_no_bsv|F:exponential_decay(target=CL) mse=31.05 nll=5888.8 lprior=-11.25 levid=-5915.92
+16:53:34 [ami_v4.evaluate] INFO: Benchmark vancomycin finished: MSE=36.14 recovered=True (runtime 913.8s)
+16:53:34 [ami_v4.evaluate] INFO: Wrote ami_v4/logs/results.json
+
+Benchmark | AMI v4 MSE | D3-hybrid MSE | Zero-rate MSE | Mechanism Recovered | Experiments Used
+--- | --- | --- | --- | --- | ---
+lung_cancer | 0.5321 | 4.72 | inf | yes | 13
+chemo_radio | 0.04112 | 0.135 | inf | no | 13
+warfarin | 3.450e-03 | 0.647 | inf | yes | 13
+plankton | 1 | 1.860e-06 | 8.200e-07 | no | 13
+phenytoin | 0.1274 | 1.82 | inf | no | 13
+vancomycin | 36.14 | 0.95 | inf | yes | 13
+ometric[WT]|CL~categorical[CYP2C9]|E:prop_no_bsv|F:no_force mse=43.11 nll=5400.3 lprior=-6.35 levid=-5420.50
+LLM call failed (attempt 1/3): claude CLI returned 1: 
+LLM call failed (attempt 2/3): claude CLI returned 1: 
+LLM call failed (attempt 3/3): claude CLI returned 1: 
+LLM call failed (attempt 1/3): claude CLI returned 1: 
+LLM call failed (attempt 2/3): claude CLI returned 1: 
+LLM call failed (attempt 3/3): claude CLI returned 1: 
+16:22:47 [ami_v4.main] INFO: Dataset capped at 120 subjects (was over limit).
+16:22:51 [ami_v4.main] INFO: Round 4 ended (ESS=1.00, t=44.1s):
+Posterior |support|=2 H=0.000 ESS=1.00
+  #1 w=1.000 sig=S:two_compartment|C:CL~allometric[WT]|V~allometric[WT]|CL~categorical[CYP2C9]|E:prop_no_bsv|F:no_force mse=25.64 nll=4679.7 lprior=-6.45 levid=-4699.91
+  #2 w=0.000 sig=S:two_compartment|C:CL~allometric[WT]|CL~categorical[CYP2C9]|E:prop_no_bsv|F:no_force mse=48.27 nll=5031.4 lprior=-6.35 levid=-5051.56
+LLM call failed (attempt 1/3): claude CLI returned 1: 
+LLM call failed (attempt 2/3): claude CLI returned 1: 
+LLM call failed (attempt 3/3): claude CLI returned 1: 
+LLM call failed (attempt 1/3): claude CLI returned 1: 
+LLM call failed (attempt 2/3): claude CLI returned 1: 
+LLM call failed (attempt 3/3): claude CLI returned 1: 
+16:23:32 [ami_v4.main] INFO: Dataset capped at 120 subjects (was over limit).
+16:23:36 [ami_v4.main] INFO: Round 5 ended (ESS=1.00, t=45.0s):
+Posterior |support|=2 H=0.000 ESS=1.00
+  #1 w=1.000 sig=S:two_compartment|C:CL~allometric[WT]|V~allometric[WT]|CL~categorical[CYP2C9]|E:prop_no_bsv|F:no_force mse=28.57 nll=5561.9 lprior=-6.45 levid=-5582.05
+  #2 w=0.000 sig=S:two_compartment|C:CL~allometric[WT]|CL~categorical[CYP2C9]|E:prop_no_bsv|F:no_force mse=49.3 nll=5892.4 lprior=-6.35 levid=-5912.64
+LLM call failed (attempt 1/3): claude CLI returned 1: 
+LLM call failed (attempt 2/3): claude CLI returned 1: 
+LLM call failed (attempt 3/3): claude CLI returned 1: 
+LLM call failed (attempt 1/3): claude CLI returned 1: 
+LLM call failed (attempt 2/3): claude CLI returned 1: 
+LLM call failed (attempt 3/3): claude CLI returned 1: 
+16:24:17 [ami_v4.main] INFO: Dataset capped at 120 subjects (was over limit).
+16:29:17 [ami_v4.main] INFO: Round 6 ended (ESS=1.00, t=340.3s):
+Posterior |support|=2 H=0.000 ESS=1.00
+  #1 w=1.000 sig=S:two_compartment|C:CL~allometric[WT]|V~allometric[WT]|CL~categorical[CYP2C9]|E:prop_no_bsv|F:no_force mse=25.27 nll=5307.3 lprior=-6.45 levid=-5327.65
+  #2 w=0.000 sig=S:two_compartment|C:CL~allometric[WT]|CL~categorical[CYP2C9]|E:prop_no_bsv|F:no_force mse=48.14 nll=5692.6 lprior=-6.35 levid=-5712.98
+16:29:17 [ami_v4.evaluate] INFO: Benchmark vancomycin finished: MSE=15.61 recovered=True (runtime 580.9s)
+16:29:17 [ami_v4.evaluate] INFO: Wrote ami_v4/logs/results.json
+
+Benchmark | AMI v4 MSE | D3-hybrid MSE | Zero-rate MSE | Mechanism Recovered | Experiments Used
+--- | --- | --- | --- | --- | ---
+lung_cancer | 0.5618 | 4.72 | inf | yes | 13
+chemo_radio | 0.04112 | 0.135 | inf | no | 13
+warfarin | inf | 0.647 | inf | no | 13
+plankton | 1 | 1.860e-06 | 8.200e-07 | no | 13
+phenytoin | 0.05567 | 1.82 | inf | no | 13
+vancomycin | 15.61 | 0.95 | inf | yes | 13

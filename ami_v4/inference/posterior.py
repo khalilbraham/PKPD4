@@ -130,12 +130,32 @@ class Posterior:
         items.sort(key=lambda iw: -iw[1])
         return items[:k]
 
-    def prune(self, threshold: Optional[float] = None) -> int:
+    def prune(self, threshold: Optional[float] = None, keep_min: int = 2,
+              max_size: Optional[int] = None) -> int:
         thr = threshold if threshold is not None else self.min_weight
         w = self.normalised_weights()
-        to_remove = [k for k, wt in w.items() if wt < thr]
+        # Sort descending so we always protect the top-keep_min atoms.
+        ranked = sorted(w.items(), key=lambda kv: -kv[1])
+        # Remove low-weight atoms beyond keep_min, then enforce max_size cap.
+        cap = max_size if max_size is not None else len(ranked)
+        effective_cap = max(cap, keep_min)
+        to_remove = [k for i, (k, wt) in enumerate(ranked)
+                     if i >= effective_cap or (i >= keep_min and wt < thr)]
         for k in to_remove: del self._atoms[k]
         return len(to_remove)
+
+    def reweight_priors(self, prior_fn: Callable[["PopulationModel"], float]) -> None:
+        """Recompute log_prior for every atom without refitting.
+
+        Called after the LLM reweights the grammar so posterior weights
+        reflect the updated grammar probabilities immediately, without the
+        cost of a full rescore.
+        """
+        for h in self._atoms.values():
+            try:
+                h.log_prior = prior_fn(h.model)
+            except Exception:
+                pass
 
     def rescore(self, scorer: Callable[[PopulationHypothesis],
                                        PopulationHypothesis]) -> None:

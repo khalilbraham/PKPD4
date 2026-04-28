@@ -213,6 +213,9 @@ def integrate_population(model: PopulationModel,
                 model.structural.default_theta.get(name, 1.0),
                 dtype=torch.float32).expand(n)
 
+    # Allow structural model to request more substeps (e.g. stiff MM ODE).
+    substeps = max(substeps, getattr(model.structural, "preferred_substeps", 0))
+
     t_grid = _shared_time_grid(dataset)
     if t_grid is None:
         # Heterogeneous schedules — fall back to the per-subject path.

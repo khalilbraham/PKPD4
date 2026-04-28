@@ -33,7 +33,8 @@ from ami_v4.utils.logging_utils import get_logger
 logger = get_logger("ami_v4.evaluate")
 
 
-BENCHMARKS_ORDER = ["lung_cancer", "chemo_radio", "warfarin", "plankton"]
+BENCHMARKS_ORDER = ["lung_cancer", "chemo_radio", "warfarin", "plankton",
+                    "phenytoin", "vancomycin"]
 
 
 def _load_config(path: Optional[str], overrides: Dict) -> AMIV4Config:

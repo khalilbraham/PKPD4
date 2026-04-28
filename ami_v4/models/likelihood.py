@@ -139,6 +139,19 @@ def fit_population_map(model: PopulationModel,
     except Exception:
         obs_mean = 0.0
 
+    # Volume-of-distribution heuristic: dose / C_max gives a rough V estimate.
+    # This is critical for saturable elimination where V=10 default is far from
+    # the true value (~45 L for phenytoin) causing optimizer to start in the wrong basin.
+    dose_avg = 1.0
+    try:
+        all_doses = [amt for s in dataset.subjects
+                     for (_, amt, _) in getattr(s, "doses", [])]
+        if all_doses:
+            dose_avg = float(np.mean(all_doses))
+    except Exception:
+        pass
+    v_heuristic = max(dose_avg / max(obs_max, 1e-3), 1.0)
+
     unconstrained = set(getattr(model.structural, "unconstrained_params", ()))
 
     for restart in range(max(n_restarts, 1)):
@@ -156,7 +169,7 @@ def fit_population_map(model: PopulationModel,
             # Heuristic: for "scale"-like parameters (V) start near data scale;
             # for "rate"-like parameters stay near 1.0 or base_theta.
             if n in ("V", "V_p"):
-                init_val = max(default, 1.0)
+                init_val = max(default, v_heuristic)
             elif n in ("Km",):
                 init_val = max(obs_max * 0.5 if obs_max > 0 else default, 1e-3)
             else:
@@ -289,7 +302,11 @@ def fit_population_map(model: PopulationModel,
             mse = float(np.mean(mse_list)) if mse_list else math.nan
 
         n_params = len(param_names) + len(extra_names) + len(phi_names)
-        log_evidence_bic = -0.5 * (2.0 * nll_val + n_params * math.log(max(n_data, 1)))
+        if not math.isfinite(nll_val):
+            nll_val = math.inf
+            mse = math.inf
+        log_evidence_bic = (-0.5 * (2.0 * nll_val + n_params * math.log(max(n_data, 1)))
+                            if math.isfinite(nll_val) else -math.inf)
 
         result = FOCEFitResult(
             theta_pop=theta_out, extra_params=extra_out, phi=phi_out,
@@ -300,7 +317,7 @@ def fit_population_map(model: PopulationModel,
             converged=no_improve >= patience,
             history=list(history), residuals=residuals,
         )
-        if nll_val < best_nll:
+        if best_result is None or nll_val < best_nll:
             best_nll = nll_val
             best_result = result
 

@@ -5,6 +5,8 @@ from .lung_cancer import LungCancerBenchmark
 from .chemo_radio import ChemoRadioBenchmark
 from .warfarin import WarfarinBenchmark
 from .novel_dynamics import NovelDynamicsBenchmark
+from .phenytoin import PhenytoinBenchmark
+from .vancomycin import VancomycinBenchmark
 
 __all__ = [
     "Benchmark",
@@ -16,6 +18,8 @@ __all__ = [
     "ChemoRadioBenchmark",
     "WarfarinBenchmark",
     "NovelDynamicsBenchmark",
+    "PhenytoinBenchmark",
+    "VancomycinBenchmark",
 ]
 
 
@@ -31,5 +35,10 @@ def get_benchmark(name: str):
         return WarfarinBenchmark()
     if name in ("novel_dynamics", "novel", "ood"):
         return NovelDynamicsBenchmark()
+    if name in ("phenytoin", "phenytoin_pk"):
+        return PhenytoinBenchmark()
+    if name in ("vancomycin", "vancomycin_pk"):
+        return VancomycinBenchmark()
     raise KeyError(f"Unknown benchmark {name!r}. Known: plankton, "
-                   f"lung_cancer, chemo_radio, warfarin, novel_dynamics")
+                   f"lung_cancer, chemo_radio, warfarin, novel_dynamics, "
+                   f"phenytoin, vancomycin")

@@ -77,6 +77,16 @@ def validate_llm_candidate(candidate: Dict[str, str],
     if reasons:
         return ValidationReport(accepted=False, reasons=reasons)
 
+    # Structural/statistical compatibility: BSV-on-CL stat models require a
+    # CL parameter; equilibrium has none — pairing them causes tensor errors.
+    _bsv_cl_stats = {"prop_diag_CL", "prop_diag_CL_V", "combined_diag_CL"}
+    _no_cl_structs = {"equilibrium", "indirect_response"}
+    if s_name in _no_cl_structs and e_name in _bsv_cl_stats:
+        return ValidationReport(
+            accepted=False,
+            reasons=[f"{e_name} requires a CL parameter; {s_name} has none"],
+        )
+
     support = 0.0
     if retriever is not None:
         try:

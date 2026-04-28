@@ -185,6 +185,8 @@ class SaturableEliminationPK(StructuralModel):
     param_names = ("ka", "Vmax", "Km", "V")
     default_theta = {"ka": 1.0, "Vmax": 5.0, "Km": 2.0, "V": 10.0}
     observed_compartment = "A_c"
+    # MM ODE is stiff near saturation — needs more substeps than linear models.
+    preferred_substeps = 16
 
     def initial_state(self, batch_size, dose=0.0, route="oral"):
         if route == "oral":

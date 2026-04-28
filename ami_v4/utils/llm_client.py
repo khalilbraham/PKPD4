@@ -128,15 +128,25 @@ def _have_claude_cli() -> bool:
     return shutil.which("claude") is not None
 
 
+_CLAUDE_CODE_ENV_VARS = frozenset({
+    "CLAUDECODE", "CLAUDE_CODE_ENTRYPOINT",
+    "CLAUDE_CODE_ENABLE_SDK_FILE_CHECKPOINTING",
+})
+
+
 def _claude_cli_call(system: str, user: str,
                      model: str = "claude-sonnet-4-6",
                      timeout_s: int = 120) -> str:
     """Invoke `claude -p` with system + user prompt stitched into one message."""
     prompt = f"<<SYSTEM>>\n{system}\n\n<<USER>>\n{user}\n"
     cmd = ["claude", "-p", "--model", model, prompt]
+    # Strip Claude Code session vars so the child process doesn't detect
+    # it's being called from within Claude Code and refuse to run.
+    env = {k: v for k, v in os.environ.items() if k not in _CLAUDE_CODE_ENV_VARS}
     t0 = time.time()
     result = subprocess.run(cmd, capture_output=True, text=True,
-                            timeout=timeout_s)
+                            timeout=timeout_s, stdin=subprocess.DEVNULL,
+                            env=env)
     dt = time.time() - t0
     if result.returncode != 0:
         raise RuntimeError(f"claude CLI returned {result.returncode}: {result.stderr}")

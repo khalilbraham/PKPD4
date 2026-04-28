@@ -95,8 +95,6 @@ def population_eig(design: PopulationDesign,
     """NMC estimate of EIG for a population design."""
     rng = rng or np.random.default_rng(0)
     atoms = posterior.top_k(top_k)
-    if len(atoms) < 2:
-        return 0.0
     weights = np.array([w for _, w in atoms], dtype=np.float64)
     weights = weights / max(weights.sum(), 1e-12)
     log_w = np.log(np.clip(weights, 1e-30, None))
@@ -157,6 +155,7 @@ def select_population_design(designs: Sequence[PopulationDesign],
                              inner_samples: int = 8,
                              rng: Optional[np.random.Generator] = None,
                              ) -> DesignSelectionResult:
+    rng = rng or np.random.default_rng(0)
     scores: Dict[str, float] = {}
     best: Optional[PopulationDesign] = None
     best_eig = -math.inf
@@ -171,4 +170,13 @@ def select_population_design(designs: Sequence[PopulationDesign],
         if e > best_eig:
             best_eig = e
             best = d
+
+    # Degenerate posterior: all EIGs are ≤ 0 (only 1 effective hypothesis).
+    # Force exploration by picking a non-first design uniformly at random so
+    # the experimentalist doesn't repeat the baseline every round.
+    if best_eig <= 0.0 and len(designs) > 1:
+        non_baseline = list(designs[1:])
+        best = non_baseline[int(rng.integers(len(non_baseline)))]
+        best_eig = 0.0
+
     return DesignSelectionResult(design=best, eig=best_eig, scores=scores)

@@ -10,12 +10,14 @@ run:
   use_residual_theorist: true
   use_falsifier: true
   llm_model: claude-sonnet-4-6
+  max_dataset_subjects: 120    # cap per-benchmark dataset to keep fitting O(1)
+  max_posterior_size: 8        # hard cap on #particles; prunes low-weight atoms first
 
 inference:
   fit_lr: 0.05
-  fit_epochs: 300
-  fit_patience: 40
-  n_restarts: 2
+  fit_epochs: 200
+  fit_patience: 30
+  n_restarts: 1
 
 eig:
   top_k: 5
@@ -33,7 +35,7 @@ retrieval:
   cache_ttl_days: 7
 
 posterior:
-  min_weight: 1.0e-5
+  min_weight: 1.0e-3
   beta_llm: 1.0
   lambda_complexity: 0.5
   rho_penalty: 1.0

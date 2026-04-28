@@ -1,0 +1,166 @@
+/Users/khalilbraham/PKPD4/.venv/lib/python3.9/site-packages/urllib3/__init__.py:35: NotOpenSSLWarning: urllib3 v2 only supports OpenSSL 1.1.1+, currently the 'ssl' module is compiled with 'LibreSSL 2.8.3'. See: https://github.com/urllib3/urllib3/issues/3020
+  warnings.warn(
+22:37:33 [ami_v4.evaluate] INFO: === Benchmark: lung_cancer ===
+22:38:40 [ami_v4.main] INFO: Seed: S:equilibrium|C:empty|E:additive_no_bsv|F:no_force — Mandatory null anchor: tests whether the observed variation is indistinguishable from noise around a constant equilibrium, providing the lowest-complexity baseline for all model comparisons.
+22:38:41 [ami_v4.main] INFO: Seed: S:tumor_chemo|C:empty|E:prop_no_bsv|F:no_force — Primary mechanistic hypothesis: the monotonically rising profile from T(0)=1 matches tumor growth under sub-therapeutic early chemo exposure, with proportional residual error appropriate for a log-normal tumor-size observable and near-zero BSV.
+22:38:44 [ami_v4.main] INFO: Seed: S:tumor_chemo|C:CL~allometric[WT]|E:prop_diag_CL|F:no_force — Extends the tumor-chemo skeleton with allometric weight scaling on chemo clearance (k_clear) and adds BSV on clearance, capturing inter-individual differences in cisplatin exposure that feed the kill term.
+22:38:48 [ami_v4.main] INFO: Seed: S:tumor_chemo_radio|C:CL~allometric[WT]|CL~power[CRCL]|E:prop_no_bsv|F:no_force — Tests whether the rising tumor signal reflects combined platinum plus radiation kill in SCLC (consistent with retrieved literature on cisplatin/PD-L1 combination), with renal and weight covariates on chemo clearance.
+22:38:53 [ami_v4.main] INFO: Seed: S:indirect_response|C:empty|E:additive_no_bsv|F:no_force — Alternative PD hypothesis: the rising signal may be a downstream biomarker (e.g., IL-12 or CD4Tem axis per literature) whose production is stimulated by cisplatin-induced pyroptosis, modeled as K_in − K_out·R with drug driving K_in upward.
+22:38:54 [ami_v4.main] INFO: Seed: S:one_compartment|C:CL~allometric[WT]|CL~power[CRCL]|E:prop_no_bsv|F:no_force — Fallback classical PK hypothesis: if the observable is plasma concentration and the peak has not yet been reached at 14h (very slow absorption), CRCL-driven renal clearance and allometric WT scaling on CL are the most mechanistically defensible cisplatin covariates.
+22:38:55 [ami_v4.main] INFO: After seeding:
+Posterior |support|=6 H=0.582 ESS=1.79
+  #1 w=0.731 sig=S:tumor_chemo|C:empty|E:prop_no_bsv|F:no_force mse=0.01421 nll=-68.9 lprior=-7.50 levid=62.15
+  #2 w=0.269 sig=S:tumor_chemo|C:CL~allometric[WT]|E:prop_diag_CL|F:no_force mse=0.01421 nll=-68.9 lprior=-8.50 levid=62.15
+  #3 w=0.000 sig=S:tumor_chemo_radio|C:CL~allometric[WT]|CL~power[CRCL]|E:prop_no_bsv|F:no_force mse=0.01421 nll=-68.9 lprior=-10.25 levid=53.15
+  #4 w=0.000 sig=S:equilibrium|C:empty|E:additive_no_bsv|F:no_force mse=0.07643 nll=12.6 lprior=-6.25 levid=-14.81
+22:40:02 [ami_v4.main] INFO: Round 1 ended (ESS=4.15, t=67.1s):
+Posterior |support|=6 H=1.424 ESS=4.15
+  #1 w=0.363 sig=S:tumor_chemo|C:CL~allometric[WT]|E:prop_diag_CL|F:no_force mse=0.06193 nll=183.9 lprior=-6.41 levid=-192.26
+  #2 w=0.269 sig=S:tumor_chemo|C:CL~allometric[WT]|E:prop_diag_CL_V|F:no_force mse=0.06193 nll=183.9 lprior=-6.71 levid=-192.26
+  #3 w=0.199 sig=S:tumor_chemo|C:empty|E:prop_no_bsv|F:no_force mse=0.06193 nll=183.9 lprior=-7.01 levid=-192.26
+22:43:42 [ami_v4.main] INFO: Round 2 ended (ESS=2.11, t=219.9s):
+Posterior |support|=3 H=0.748 ESS=2.11
+  #1 w=0.658 sig=S:tumor_chemo|C:CL~allometric[WT]|E:combined_diag_CL|F:no_force mse=0.01319 nll=-198.3 lprior=-6.36 levid=189.16
+  #2 w=0.311 sig=S:tumor_chemo|C:CL~allometric[WT]|V~allometric[WT]|E:combined_diag_CL|F:no_force mse=0.01319 nll=-198.3 lprior=-7.11 levid=189.16
+  #3 w=0.032 sig=S:tumor_chemo|C:CL~allometric[WT]|CL~power[CRCL]|E:combined_diag_CL|F:no_force mse=0.01319 nll=-198.3 lprior=-6.36 levid=186.13
+22:52:30 [ami_v4.main] INFO: Round 3 ended (ESS=1.49, t=527.9s):
+Posterior |support|=2 H=0.399 ESS=1.49
+  #1 w=0.863 sig=S:tumor_chemo|C:CL~allometric[WT]|V~allometric[WT]|E:prop_diag_CL_V|F:no_force mse=0.003235 nll=-642.9 lprior=-6.75 levid=633.28
+  #2 w=0.137 sig=S:tumor_chemo|C:CL~allometric[WT]|CL~power[CRCL]|E:prop_diag_CL_V|F:no_force mse=0.003235 nll=-642.9 lprior=-5.40 levid=630.08
+23:02:13 [ami_v4.main] INFO: Round 4 ended (ESS=1.32, t=583.7s):
+Posterior |support|=2 H=0.275 ESS=1.32
+  #1 w=0.922 sig=S:tumor_chemo|C:CL~allometric[WT]|V~allometric[WT]|E:prop_diag_CL_V|F:no_force mse=0.003007 nll=-819.5 lprior=-5.85 levid=809.52
+  #2 w=0.078 sig=S:tumor_chemo|C:CL~allometric[WT]|CL~power[CRCL]|E:prop_diag_CL_V|F:no_force mse=0.003007 nll=-819.5 lprior=-5.00 levid=806.21
+23:16:43 [ami_v4.main] INFO: Round 5 ended (ESS=1.37, t=869.2s):
+Posterior |support|=2 H=0.317 ESS=1.37
+  #1 w=0.903 sig=S:tumor_chemo|C:CL~allometric[WT]|V~allometric[WT]|E:prop_diag_CL_V|F:no_force mse=0.005274 nll=-980.6 lprior=-6.15 levid=970.26
+  #2 w=0.097 sig=S:tumor_chemo|C:CL~allometric[WT]|CL~power[CRCL]|E:prop_diag_CL_V|F:no_force mse=0.005274 nll=-980.6 lprior=-4.95 levid=966.83
+23:33:12 [ami_v4.main] INFO: Round 6 ended (ESS=1.00, t=989.0s):
+Posterior |support|=2 H=0.000 ESS=1.00
+  #1 w=1.000 sig=S:tumor_chemo|C:CL~allometric[WT]|V~allometric[WT]|E:prop_diag_CL_V|F:exponential_decay(target=CL) mse=0.00484 nll=-1180.2 lprior=-6.99 levid=1162.60
+  #2 w=0.000 sig=S:tumor_chemo|C:CL~allometric[WT]|V~allometric[WT]|E:prop_diag_CL_V|F:no_force mse=0.003322 nll=-1153.4 lprior=-5.99 levid=1142.87
+23:33:12 [ami_v4.evaluate] INFO: Benchmark lung_cancer finished: MSE=0.5318 recovered=True (runtime 3339.1s)
+23:33:12 [ami_v4.evaluate] INFO: === Benchmark: chemo_radio ===
+23:34:12 [ami_v4.main] INFO: Seed: S:equilibrium|C:empty|E:additive_no_bsv|F:no_force — Required null anchor: a time-constant flat prediction that establishes the baseline log-likelihood against which all richer models must improve.
+23:34:12 [ami_v4.main] INFO: Seed: S:indirect_response|C:empty|E:prop_no_bsv|F:no_force — Simplest mechanistic explanation for the U-shaped profile: drug inhibits production (or stimulates loss) of a turnover biomarker, which then recovers as the drug effect wanes, with proportional residual error matching the roughly constant CV observed.
+23:34:14 [ami_v4.main] INFO: Seed: S:indirect_response|C:CL~allometric[WT]|CL~power[CRCL]|E:prop_diag_CL|F:no_force — Extends the indirect-response hypothesis by allowing renal function and body weight to scale the clearance parameter, capturing the well-established renal dependence of cisplatin elimination and allometric dose-exposure relationships, with diagonal BSV on CL.
+23:34:15 [ami_v4.main] INFO: Seed: S:tumor_chemo|C:CL~allometric[WT]|CL~power[CRCL]|E:prop_diag_CL|F:no_force — Simeoni-type tumour growth-inhibition model explicitly represents proliferating and damaged cell compartments, directly matching the drop-then-regrowth profile expected when cytotoxic kill precedes logarithmic regrowth, with CRCL/WT on clearance.
+23:34:18 [ami_v4.main] INFO: Seed: S:tumor_chemo_radio|C:CL~allometric[WT]|CL~power[CRCL]|E:prop_diag_CL_V|F:no_force — Most mechanistically complete candidate for a cisplatin+radiotherapy regimen: adds a radiotherapy kill compartment to the chemo model, allowing independent estimation of cytotoxic and radiation effects, with BSV on both CL and V to accommodate any residual exposure heterogeneity.
+23:34:23 [ami_v4.main] INFO: Seed: S:tumor_chemo_radio|C:empty|E:prop_diag_CL|F:no_force — Covariate-free version of the combined modality model serves as an intermediate complexity check — if CRCL/WT add little information given the low observed CV, this simpler form should be preferred by WAIC/LOO.
+23:34:28 [ami_v4.main] INFO: Seed: S:two_compartment|C:CL~allometric[WT]|V~allometric[WT]|E:prop_diag_CL_V|F:no_force — Alternative structural hypothesis: redistribution from a deep peripheral compartment back to the central compartment could mechanistically reproduce the post-nadir concentration rise; WT scales both CL and V allometrically.
+23:34:29 [ami_v4.main] INFO: After seeding:
+Posterior |support|=7 H=0.000 ESS=1.00
+  #1 w=1.000 sig=S:equilibrium|C:empty|E:additive_no_bsv|F:no_force mse=0.02648 nll=-12.4 lprior=-6.25 levid=10.16
+  #2 w=0.000 sig=S:indirect_response|C:empty|E:prop_no_bsv|F:no_force mse=5.412 nll=250.6 lprior=-7.00 levid=-255.14
+  #3 w=0.000 sig=S:indirect_response|C:CL~allometric[WT]|CL~power[CRCL]|E:prop_diag_CL|F:no_force mse=5.412 nll=250.6 lprior=-8.75 levid=-257.39
+  #4 w=0.000 sig=S:tumor_chemo|C:CL~allometric[WT]|CL~power[CRCL]|E:prop_diag_CL|F:no_force mse=0.09158 nll=286.7 lprior=-9.25 levid=-295.67
+23:35:38 [ami_v4.main] INFO: Round 1 ended (ESS=1.01, t=69.7s):
+Posterior |support|=2 H=0.010 ESS=1.01
+  #1 w=0.999 sig=S:equilibrium|C:empty|E:additive_no_bsv|F:no_force mse=0.06308 nll=17.7 lprior=-14.64 levid=-20.46
+  #2 w=0.001 sig=S:equilibrium|C:empty|E:additive_no_bsv|F:exponential_decay(target=CL) mse=0.06308 nll=17.7 lprior=-15.64 levid=-26.06
+23:36:10 [ami_v4.main] INFO: Round 2 ended (ESS=1.01, t=32.0s):
+Posterior |support|=2 H=0.007 ESS=1.01
+  #1 w=0.999 sig=S:equilibrium|C:empty|E:additive_no_bsv|F:no_force mse=0.09461 nll=108.3 lprior=-38.07 levid=-111.32
+  #2 w=0.001 sig=S:equilibrium|C:empty|E:additive_no_bsv|F:exponential_decay(target=CL) mse=0.09461 nll=108.3 lprior=-39.07 levid=-117.43
+23:36:37 [ami_v4.main] INFO: Round 3 ended (ESS=1.00, t=26.4s):
+Posterior |support|=2 H=0.005 ESS=1.00
+  #1 w=0.999 sig=S:equilibrium|C:empty|E:additive_no_bsv|F:no_force mse=0.08732 nll=126.0 lprior=-66.73 levid=-129.26
+  #2 w=0.001 sig=S:equilibrium|C:empty|E:additive_no_bsv|F:exponential_decay(target=CL) mse=0.08732 nll=126.0 lprior=-67.73 levid=-135.70
+23:37:05 [ami_v4.main] INFO: Round 4 ended (ESS=1.00, t=28.0s):
+Posterior |support|=2 H=0.004 ESS=1.00
+  #1 w=1.000 sig=S:equilibrium|C:empty|E:additive_no_bsv|F:no_force mse=0.08358 nll=145.2 lprior=-86.38 levid=-148.57
+  #2 w=0.000 sig=S:equilibrium|C:empty|E:additive_no_bsv|F:exponential_decay(target=CL) mse=0.08358 nll=145.2 lprior=-87.38 levid=-155.26
+23:37:33 [ami_v4.main] INFO: Round 5 ended (ESS=1.00, t=28.1s):
+Posterior |support|=2 H=0.003 ESS=1.00
+  #1 w=1.000 sig=S:equilibrium|C:empty|E:additive_no_bsv|F:no_force mse=0.0928 nll=228.2 lprior=-100.80 levid=-231.67
+  #2 w=0.000 sig=S:equilibrium|C:empty|E:additive_no_bsv|F:exponential_decay(target=CL) mse=0.0928 nll=228.2 lprior=-101.80 levid=-238.57
+23:37:59 [ami_v4.main] INFO: Round 6 ended (ESS=1.00, t=26.4s):
+Posterior |support|=2 H=0.003 ESS=1.00
+  #1 w=1.000 sig=S:equilibrium|C:empty|E:additive_no_bsv|F:no_force mse=0.08934 nll=247.2 lprior=-115.67 levid=-250.76
+  #2 w=0.000 sig=S:equilibrium|C:empty|E:additive_no_bsv|F:exponential_decay(target=CL) mse=0.08934 nll=247.2 lprior=-116.67 levid=-257.82
+23:37:59 [ami_v4.evaluate] INFO: Benchmark chemo_radio finished: MSE=0.04112 recovered=False (runtime 287.8s)
+23:37:59 [ami_v4.evaluate] INFO: === Benchmark: warfarin ===
+23:38:58 [ami_v4.main] INFO: Seed: S:equilibrium|C:empty|E:additive_no_bsv|F:no_force — Null anchor with minimal complexity to establish a baseline likelihood floor against which all mechanistic candidates are compared.
+23:38:58 [ami_v4.main] INFO: Seed: S:one_compartment|C:CL~categorical[CYP2C9]|E:prop_diag_CL|F:no_force — CYP2C9 genotype is the dominant driver of S-warfarin clearance variability; one-compartment with proportional error and BSV on CL is the primary mechanistic hypothesis supported by the literature and 21% inter-subject CV.
+23:38:59 [ami_v4.main] INFO: Seed: S:one_compartment|C:CL~allometric[WT]|V~allometric[WT]|E:prop_diag_CL_V|F:no_force — Allometric scaling of both CL and V to body weight captures size-related PK differences without invoking genotype, serving as a structural alternative when CYP2C9 data quality is uncertain.
+23:39:00 [ami_v4.main] INFO: Seed: S:one_compartment|C:CL~allometric[WT]|CL~categorical[CYP2C9]|E:prop_diag_CL_V|F:no_force — Combines allometric WT scaling of CL with CYP2C9 effect, the mechanistically most complete hypothesis: body size governs distribution while genotype determines hepatic metabolic rate.
+23:39:01 [ami_v4.main] INFO: Seed: S:one_compartment|C:CL~allometric[WT]|V~allometric[WT]|CL~categorical[CYP2C9]|E:combined_diag_CL|F:no_force — Full covariate model extending WT and CYP2C9 to both CL and V with combined residual error, appropriate if CYP2C9 also influences apparent volume via protein-binding displacement.
+23:39:03 [ami_v4.main] INFO: Seed: S:two_compartment|C:CL~categorical[CYP2C9]|E:prop_diag_CL_V|F:no_force — Warfarin distributes into peripheral tissues (liver, adipose), and the apparent t½ of 65 h may partly reflect slow return from a deep compartment; two-compartment with CYP2C9 on CL tests this distributional hypothesis.
+23:39:06 [ami_v4.main] INFO: Seed: S:one_compartment|C:CL~allometric[WT]|CL~power[CRCL]|E:prop_diag_CL|F:no_force — Exploratory inclusion of CRCL alongside WT on CL, as reduced renal function can lower albumin and increase warfarin free-fraction, indirectly elevating apparent clearance in some patient subgroups.
+23:39:07 [ami_v4.main] INFO: After seeding:
+Posterior |support|=7 H=0.000 ESS=1.00
+  #1 w=1.000 sig=S:one_compartment|C:CL~allometric[WT]|V~allometric[WT]|CL~categorical[CYP2C9]|E:combined_diag_CL|F:no_force mse=0.00269 nll=-151.4 lprior=-10.25 levid=141.34
+  #2 w=0.000 sig=S:equilibrium|C:empty|E:additive_no_bsv|F:no_force mse=0.05556 nll=3.5 lprior=-6.25 levid=-6.05
+  #3 w=0.000 sig=S:one_compartment|C:CL~categorical[CYP2C9]|E:prop_diag_CL|F:no_force mse=519.5 nll=4001.3 lprior=-8.75 levid=-4011.31
+  #4 w=0.000 sig=S:one_compartment|C:CL~allometric[WT]|V~allometric[WT]|E:prop_diag_CL_V|F:no_force mse=410.3 nll=3905.4 lprior=-9.50 levid=-3912.90
+23:40:33 [ami_v4.main] INFO: Round 1 ended (ESS=1.01, t=86.0s):
+Posterior |support|=2 H=0.007 ESS=1.01
+  #1 w=0.999 sig=S:one_compartment|C:CL~allometric[WT]|V~allometric[WT]|CL~categorical[CYP2C9]|E:combined_diag_CL|F:no_force mse=0.002986 nll=-452.3 lprior=-6.87 levid=440.04
+  #2 w=0.001 sig=S:two_compartment|C:CL~allometric[WT]|V~allometric[WT]|CL~categorical[CYP2C9]|E:combined_diag_CL|F:no_force mse=0.002911 nll=-452.5 lprior=-8.07 levid=434.13
+23:41:40 [ami_v4.main] INFO: Dataset capped at 120 subjects (was over limit).
+23:41:43 [ami_v4.main] INFO: Round 2 ended (ESS=1.00, t=70.4s):
+Posterior |support|=2 H=0.000 ESS=1.00
+  #1 w=1.000 sig=S:one_compartment|C:CL~allometric[WT]|V~allometric[WT]|CL~categorical[CYP2C9]|E:combined_diag_CL|F:no_force mse=0.002891 nll=-614.5 lprior=-5.85 levid=601.73
+  #2 w=0.000 sig=S:two_compartment|C:CL~allometric[WT]|V~allometric[WT]|CL~categorical[CYP2C9]|E:combined_diag_CL|F:no_force mse=0.00313 nll=-610.9 lprior=-8.25 levid=591.68
+23:42:27 [ami_v4.main] INFO: Dataset capped at 120 subjects (was over limit).
+23:42:29 [ami_v4.main] INFO: Round 3 ended (ESS=1.00, t=46.2s):
+Posterior |support|=2 H=0.001 ESS=1.00
+  #1 w=1.000 sig=S:one_compartment|C:CL~allometric[WT]|V~allometric[WT]|CL~categorical[CYP2C9]|E:combined_diag_CL|F:no_force mse=0.002458 nll=-624.7 lprior=-5.70 levid=611.90
+  #2 w=0.000 sig=S:two_compartment|C:CL~allometric[WT]|V~allometric[WT]|CL~categorical[CYP2C9]|E:combined_diag_CL|F:no_force mse=0.002471 nll=-624.4 lprior=-8.90 levid=605.18
+23:43:37 [ami_v4.main] INFO: Dataset capped at 120 subjects (was over limit).
+23:46:43 [ami_v4.main] INFO: Round 4 ended (ESS=1.01, t=253.8s):
+Posterior |support|=2 H=0.010 ESS=1.01
+  #1 w=0.999 sig=S:one_compartment|C:CL~allometric[WT]|V~allometric[WT]|CL~categorical[CYP2C9]|E:combined_diag_CL|F:no_force mse=0.003059 nll=-704.3 lprior=-5.43 levid=691.13
+  #2 w=0.001 sig=S:two_compartment|C:CL~allometric[WT]|V~allometric[WT]|CL~categorical[CYP2C9]|E:combined_diag_CL|F:no_force mse=0.00292 nll=-708.1 lprior=-9.43 levid=688.44
+13:29:40 [ami_v4.main] INFO: Dataset capped at 120 subjects (was over limit).
+13:32:40 [ami_v4.main] INFO: Round 5 ended (ESS=1.02, t=49556.7s):
+Posterior |support|=2 H=0.017 ESS=1.02
+  #1 w=0.998 sig=S:one_compartment|C:CL~allometric[WT]|V~allometric[WT]|CL~categorical[CYP2C9]|E:combined_diag_CL|F:no_force mse=0.003259 nll=-670.8 lprior=-5.85 levid=657.74
+  #2 w=0.002 sig=S:two_compartment|C:CL~allometric[WT]|V~allometric[WT]|CL~categorical[CYP2C9]|E:combined_diag_CL|F:no_force mse=0.003127 nll=-674.2 lprior=-8.75 levid=654.60
+13:54:41 [ami_v4.main] INFO: Dataset capped at 120 subjects (was over limit).
+13:58:02 [ami_v4.main] INFO: Round 6 ended (ESS=1.05, t=1522.1s):
+Posterior |support|=2 H=0.048 ESS=1.05
+  #1 w=0.992 sig=S:one_compartment|C:CL~allometric[WT]|V~allometric[WT]|CL~categorical[CYP2C9]|E:combined_diag_CL|F:no_force mse=0.003349 nll=-724.1 lprior=-5.29 levid=710.88
+  #2 w=0.008 sig=S:two_compartment|C:CL~allometric[WT]|V~allometric[WT]|CL~categorical[CYP2C9]|E:combined_diag_CL|F:no_force mse=0.003186 nll=-729.7 lprior=-9.09 levid=709.90
+13:58:02 [ami_v4.evaluate] INFO: Benchmark warfarin finished: MSE=0.003462 recovered=True (runtime 51602.6s)
+13:58:02 [ami_v4.evaluate] INFO: === Benchmark: plankton ===
+13:58:44 [ami_v4.main] INFO: Seed: S:equilibrium|C:empty|E:additive_no_bsv|F:no_force — Null anchor and scientifically most appropriate model: a constant near-zero equilibrium with additive assay noise fully describes observations from a 0 mg dose arm where no drug is present.
+13:58:45 [ami_v4.main] INFO: Seed: S:equilibrium|C:empty|E:prop_no_bsv|F:no_force — Proportional error variant of the null to formally test whether variance structure differs from additive, though proportional error is ill-defined when the mean approaches zero.
+13:58:45 [ami_v4.main] INFO: Seed: S:equilibrium|C:empty|E:combined_diag_CL|F:no_force — Combined additive-proportional null model to characterize the noise floor with two error components, allowing the pipeline to estimate the assay lower limit of quantification.
+13:58:45 [ami_v4.main] INFO: Seed: S:one_compartment|C:empty|E:additive_no_bsv|F:no_force — Minimal one-compartment model included pro forma to formally confirm the pipeline rejects any absorption-distribution signal in a zero-dose dataset.
+13:58:49 [ami_v4.main] INFO: Seed: S:one_compartment|C:CL~allometric[WT]|V~allometric[WT]|E:additive_no_bsv|F:no_force — Allometric covariate model included only to confirm that weight-based scaling provides no additional explanatory power when no drug is present.
+13:58:54 [ami_v4.main] INFO: After seeding:
+Posterior |support|=5 H=0.000 ESS=1.00
+  #1 w=1.000 sig=S:equilibrium|C:empty|E:combined_diag_CL|F:no_force mse=0.002501 nll=-146.6 lprior=-7.25 levid=144.19
+  #2 w=0.000 sig=S:equilibrium|C:empty|E:additive_no_bsv|F:no_force mse=0.002498 nll=-32.5 lprior=-6.25 levid=30.15
+  #3 w=0.000 sig=S:one_compartment|C:empty|E:additive_no_bsv|F:no_force mse=7.44e-07 nll=-34.2 lprior=-7.50 levid=27.02
+  #4 w=0.000 sig=S:one_compartment|C:CL~allometric[WT]|V~allometric[WT]|E:additive_no_bsv|F:no_force mse=7.44e-07 nll=-34.2 lprior=-8.50 levid=27.02
+13:59:50 [ami_v4.main] WARNING: Fit failed for S:equilibrium|C:empty|E:combined_diag_CL|F:no_force: The size of tensor a (30) must match the size of tensor b (20) at non-singleton dimension 0
+14:00:28 [ami_v4.main] INFO: Round 1 ended (ESS=1.00, t=93.6s):
+Posterior |support|=2 H=-0.000 ESS=1.00
+  #1 w=1.000 sig=S:one_compartment|C:empty|E:additive_no_bsv|F:no_force mse=7.98e-07 nll=-119.7 lprior=-3.30 levid=110.65
+  #2 w=0.000 sig=S:equilibrium|C:empty|E:combined_diag_CL|F:no_force mse=inf nll=inf lprior=-inf levid=-inf
+14:01:02 [ami_v4.main] WARNING: Fit failed for S:equilibrium|C:empty|E:additive_no_bsv|F:no_force: The size of tensor a (30) must match the size of tensor b (20) at non-singleton dimension 0
+14:01:02 [ami_v4.main] WARNING: Fit failed for S:equilibrium|C:empty|E:prop_no_bsv|F:no_force: The size of tensor a (30) must match the size of tensor b (20) at non-singleton dimension 0
+14:01:02 [ami_v4.main] WARNING: Fit failed for S:equilibrium|C:empty|E:prop_diag_CL|F:no_force: The size of tensor a (30) must match the size of tensor b (20) at non-singleton dimension 0
+14:01:31 [ami_v4.main] WARNING: Fit failed for S:equilibrium|C:empty|E:combined_diag_CL|F:no_force: The size of tensor a (30) must match the size of tensor b (20) at non-singleton dimension 0
+14:02:15 [ami_v4.main] INFO: Round 2 ended (ESS=1.00, t=107.1s):
+Posterior |support|=2 H=-0.000 ESS=1.00
+  #1 w=1.000 sig=S:one_compartment|C:empty|E:additive_no_bsv|F:no_force mse=7.946e-07 nll=-205.2 lprior=-2.37 levid=195.35
+  #2 w=0.000 sig=S:equilibrium|C:empty|E:combined_diag_CL|F:no_force mse=inf nll=inf lprior=-inf levid=-inf
+14:02:52 [ami_v4.main] WARNING: Fit failed for S:equilibrium|C:empty|E:additive_no_bsv|F:no_force: The size of tensor a (30) must match the size of tensor b (20) at non-singleton dimension 0
+14:02:52 [ami_v4.main] WARNING: Fit failed for S:equilibrium|C:empty|E:prop_no_bsv|F:no_force: The size of tensor a (30) must match the size of tensor b (20) at non-singleton dimension 0
+14:03:24 [ami_v4.main] WARNING: Fit failed for S:equilibrium|C:empty|E:prop_diag_CL|F:no_force: The size of tensor a (30) must match the size of tensor b (20) at non-singleton dimension 0
+14:03:34 [ami_v4.main] WARNING: Fit failed for S:equilibrium|C:empty|E:combined_diag_CL|F:no_force: The size of tensor a (30) must match the size of tensor b (20) at non-singleton dimension 0
+14:04:36 [ami_v4.main] INFO: Round 3 ended (ESS=1.00, t=141.2s):
+Posterior |support|=2 H=-0.000 ESS=1.00
+  #1 w=1.000 sig=S:one_compartment|C:empty|E:additive_no_bsv|F:no_force mse=7.663e-07 nll=-290.7 lprior=-2.22 levid=280.34
+  #2 w=0.000 sig=S:equilibrium|C:empty|E:combined_diag_CL|F:no_force mse=inf nll=inf lprior=-inf levid=-inf
+14:05:05 [ami_v4.main] WARNING: Fit failed for S:equilibrium|C:empty|E:additive_no_bsv|F:no_force: The size of tensor a (30) must match the size of tensor b (20) at non-singleton dimension 0
+14:05:05 [ami_v4.main] WARNING: Fit failed for S:equilibrium|C:empty|E:prop_no_bsv|F:no_force: The size of tensor a (30) must match the size of tensor b (20) at non-singleton dimension 0
+14:25:39 [ami_v4.main] INFO: Round 4 ended (ESS=1.00, t=1262.7s):
+Posterior |support|=2 H=0.000 ESS=1.00
+  #1 w=1.000 sig=S:one_compartment|C:empty|E:additive_no_bsv|F:no_force mse=7.826e-07 nll=-376.2 lprior=-2.44 levid=365.46
+  #2 w=0.000 sig=S:two_compartment|C:empty|E:additive_no_bsv|F:no_force mse=7.826e-07 nll=-376.2 lprior=-7.24 levid=358.28
+14:26:11 [ami_v4.main] WARNING: Fit failed for S:equilibrium|C:empty|E:additive_no_bsv|F:no_force: The size of tensor a (30) must match the size of tensor b (20) at non-singleton dimension 0
+14:26:11 [ami_v4.main] WARNING: Fit failed for S:equilibrium|C:empty|E:prop_no_bsv|F:no_force: The size of tensor a (30) must match the size of tensor b (20) at non-singleton dimension 0
