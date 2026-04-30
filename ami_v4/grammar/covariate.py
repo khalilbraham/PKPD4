@@ -15,10 +15,14 @@ parameter; they multiply (or add in log-space).
 """
 from __future__ import annotations
 
+from collections import defaultdict
 from dataclasses import dataclass, field, replace
-from typing import Callable, Dict, Iterable, List, Optional, Sequence, Tuple
+from functools import reduce
+import operator
+from typing import Dict, List, Optional, Sequence, Tuple
 
 import numpy as np
+import sympy as sp
 import torch
 
 from .base import weighted_choice
@@ -80,6 +84,53 @@ class CovariateEffect:
 
         raise ValueError(f"Unknown covariate effect kind {self.kind!r}")
 
+    def symbolic_multiplier(self) -> sp.Expr:
+        """SymPy factor multiplying theta_pop for this effect.
+
+        Matches :meth:`apply` up to clamp/numeric guards — tree mirrors the law.
+        Learnable scalars become :class:`~sympy.core.symbol.Symbol` leaves.
+        """
+        X = sp.Symbol(self.covariate)
+        ref = sp.Float(float(self.reference))
+        if self.kind == "none":
+            expr = sp.Integer(1)
+            fn = sp.lambdify((), expr, modules='torch')
+            return (fn, expr)
+        if self.kind == "allometric":
+            exp = sp.Float(float(self.exponent))
+            expr = sp.Pow(X / ref, exp)
+            fn = sp.lambdify((), expr, modules='torch')
+            return (fn, expr)
+        if self.kind == "power":
+            if self.free_param_name:
+                free_param = sp.Symbol(self.free_param_name)  
+                expr = sp.Pow(X / ref, free_param)
+                fn = sp.lambdify((), expr, modules='torch')
+            else:
+                exp = sp.Float(float(self.exponent))
+                expr = sp.Pow(X / ref, exp)
+                fn = sp.lambdify((), expr, modules='torch')
+            return (fn, expr)
+        if self.kind == "categorical":
+            if self.free_param_name:
+                free_param = sp.Symbol(self.free_param_name)
+                expr = 1 - free_param * X
+                fn = sp.lambdify((), expr, modules='torch')
+            else:
+                c = sp.Float(float(self.coef))
+                expr = 1 - c * X
+                fn = sp.lambdify((), expr, modules='torch')
+            return (fn, expr)
+        if self.kind == "linear":
+            if self.free_param_name:
+                c = sp.Symbol(self.free_param_name)
+            else:
+                c = sp.Float(float(self.coef))
+            expr = 1 + c * (X - ref) / ref
+            fn = sp.lambdify((), expr, modules='torch')
+            return (fn, expr)
+        raise ValueError(f"Unknown covariate effect kind {self.kind!r}")
+
 
 # ---------------------------------------------------------------------------
 # CovariateModel
@@ -129,9 +180,24 @@ class CovariateModel:
         return out
 
     def complexity(self) -> float:
-        """Count of effects + extra free coefs (penalises richer covariate models)."""
-        base = float(len(self.effects))
-        return base + 0.5 * len(self.free_param_names())
+        # If multiple covariates are applied to the same parameter, we need to multiply their effects
+        # individually then add the results
+        by_param: Dict[str, List[CovariateEffect]] = defaultdict(list)
+        for e in self.effects:
+            if e.kind == "none":
+                continue
+            by_param[e.parameter].append(e)
+        if not by_param:
+            return 0.0
+        total = 0.0
+        for param, effs in by_param.items():
+            t_sym = sp.Symbol(f"theta_{param}")
+            factors = [e.symbolic_multiplier()[1] for e in effs]
+            # Multiply effects for same covariate
+            expr = t_sym * reduce(operator.mul, factors, sp.Integer(1))
+            # Sum to the total complexity of the expression
+            total += sum(0.5 for _ in sp.preorder_traversal(expr))
+        return float(total)
 
     def signature(self) -> str:
         if not self.effects:
