@@ -115,7 +115,8 @@ class PopulationModel:
         return (f"S:{self.structural.name}|"
                 f"C:{self.covariate.signature()}|"
                 f"E:{self.statistical.name}|"
-                f"F:{force_sig}")
+                f"F:{force_sig}",
+                f"CP:{self.complexity()}")
 
     def free_param_names(self) -> Tuple[str, ...]:
         """All learnable scalar parameter names across theta_pop + covariate coefs + force phi."""
